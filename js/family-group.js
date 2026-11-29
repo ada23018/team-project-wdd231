@@ -39,12 +39,19 @@ if (savedPeople !== null) {
 }
 console.log(people);
 
-people.sort(function(a,b) {
+people.sort(function(a, b) {
     if (a.lastName.toLowerCase() < b.lastName.toLowerCase()) {
         return -1;
     } else if (a.lastName.toLowerCase() > b.lastName.toLowerCase()) {
         return 1;
     }
+
+    if (a.firstName.toLowerCase() < b.firstName.toLowerCase()) {
+        return -1;
+    } else if (a.firstName.toLowerCase() > b.firstName.toLowerCase()) {
+        return 1;
+    }
+    
     return 0;
 });
 
@@ -52,7 +59,7 @@ function populateDropdown(dropdown) {
     people.forEach(function(person) {
         const option = document.createElement("option");
         option.value = person.id;
-        option.textContent = `${person.firstName} ${person.lastName}`
+        option.textContent = `${person.lastName}, ${person.firstName}`
         dropdown.appendChild(option);
     });
 }

@@ -121,7 +121,7 @@ function loadPeople() {
     people.forEach(function(person) {
         const option = document.createElement("option");
         option.value = person.id;
-        option.textContent = `${person.firstName} ${person.lastName}`;
+        option.textContent = `${person.lastName}, ${person.firstName}`;
         personList.appendChild(option);
     });
 }

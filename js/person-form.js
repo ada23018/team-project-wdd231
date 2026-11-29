@@ -225,7 +225,7 @@ async function setupPeoplePage() {
     
     const birthCountry = document.querySelector("#birthCountry");
 
-    const countries = getCountries();
+    countries = getCountries();
 
     const options = countries.map(function(country) {
         const option = document.createElement("option");

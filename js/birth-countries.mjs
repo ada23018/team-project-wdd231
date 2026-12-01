@@ -14,6 +14,16 @@ export function getCountries() {
     return countries;
 }
 
+export function getCountryName(countryValue) {
+    const country = countries.find(function(country) {
+        return country.value === countryValue;
+    });
+    if (country) {
+        return country.name;
+    }
+    return "Unknown";
+}
+
 /* Sources: */
 
 /* 

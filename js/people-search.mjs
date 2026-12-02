@@ -11,11 +11,23 @@ export function searchPeople(people, peopleQuery, countries) {
         if (person.birthYear) {
             birthYear = person.birthYear.toString();
         }
+        let firstName = false;
+
+        if (person.firstName) {
+            firstName = person.firstName.toLowerCase().includes(peopleQuery);
+        }
+
+        let lastName = false;
+
+        if (person.lastName) {
+            lastName = person.lastName.toLowerCase().includes(peopleQuery);
+        }
         
-        return person.firstName.toLowerCase().includes(peopleQuery) ||
-        person.lastName.toLowerCase().includes(peopleQuery) ||
-        birthYear.includes(peopleQuery) ||
-        country !== undefined && country.name.toLowerCase().includes(peopleQuery);
+
+        return firstName ||
+            lastName ||
+            birthYear.includes(peopleQuery) ||
+            country !== undefined && country.name.toLowerCase().includes(peopleQuery);
     });
     return filteredPeople;
 }

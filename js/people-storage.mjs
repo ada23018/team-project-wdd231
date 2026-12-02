@@ -8,6 +8,6 @@ export function loadPeople() {
     }
 }
 
-export function savedPeople(people) {
+export function savePeople(people) {
     localStorage.setItem("people", JSON.stringify(people));
 }

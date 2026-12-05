@@ -1,4 +1,8 @@
 export function toTitleCase(text) {
+    if (!text) {
+        return "";
+    }
+    
     let titleCase = "";
     let words = text.toLowerCase().split(" ");
 

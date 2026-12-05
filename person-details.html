@@ -6,7 +6,7 @@
     <title>Heritage Explorer</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="styles/person-form.css">
-    <script src="js/person-details.js" defer></script>
+    <script type="module" src="js/person-details.js" defer></script>
     <script src="main.js" defer></script>
 </head>
 <body>
@@ -113,6 +113,20 @@
                     <label for="marriageCountry">Country</label>
                     <select id="marriageCountry" name="marriageCountry">
                         <option value="">Select a Country</option>
+                    </select>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Parent Information</legend>
+
+                    <label for="father">Father</label>
+                    <select id="father" name="father">
+                        <option value="">Select a Father</option>
+                    </select>
+
+                    <label for="mother">Mother</label>
+                    <select id="mother" name="mother">
+                        <option value="">Select a Mother</option>
                     </select>
                 </fieldset>
 

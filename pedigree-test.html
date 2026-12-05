@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles/pedigree-test.css">
+    <script src="main.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <img src="images/tree.png" alt="tree logo">
+        <h1>Heritage Explorer</h1>
+        <nav>
+            <ul class="main-nav">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="people.html">People</a></li>
+                <li><a href="pedigree.html">Pedigree</a></li>
+                <li><a href="family-group.html">Record</a></li>
+                <li><a href="heritage.html">Heritage</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main-content">
+
+        <div class="print-controls">
+            <button type="button" id="print-chart">Print Chart</button>
+        </div>
+        
+        <section class="pedigree-search" aria-label="Find starting person">
+            <h3 id="find-person-title">Find Person No. 1</h3>
+            <label for="person-search">Search for a name:</label>
+            <input type="search" id="person-search" placeholder="Enter a name">
+            <button type="button" id="search-person">Search</button>
+        </section>
+
+        <section class="pedigree-chart-info" aria-label="Pedigree Chart">
+            <h2 id="page-title">Pedigree Chart</h2>
+            <div id="top-chart-info">
+                <p>Chart no.: 1</p>
+                <p>No. 1 on this chart also found on:</p>
+                <p>Chart: 5</p>
+                <p id="todaysDate"></p>
+            </div>
+        </section>
+
+        <section class="pedigree-chart" aria-label="Pedigree Chart">
+            
+            <!-- Immediate Family -->
+            <div class="immediate-family">
+
+                <div class="pedigree-box person-two">
+                    <p>2  Father's Name</p>
+                    <p><strong>Father</strong></p>
+                    <ul>
+                        <li>Birth date</li>
+                        <li>Birth place</li>
+                        <li>Marriage date</li>
+                        <li>Marriage place</li>
+                        <li>Death date</li>
+                        <li>Death place</li>
+                    </ul>
+                </div>
+
+                <div class="pedigree-box person-one">
+                    <p>1 Selected Person's Name</p>
+                    <p><strong>Selected Person</strong></p>
+                    <ul>
+                        <li>Birth date</li>
+                        <li>Birth place</li>
+                        <li>Marriage date</li>
+                        <li>Marriage place</li>
+                        <li>Death date</li>
+                        <li>Death place</li>
+                    </ul>
+                </div>
+
+                <div class="pedigree-box person-spouse">
+                    <p>Spouse's Name</p>
+                    <p><strong>Spouse</strong></p>
+                    <ul>
+                        <li>Birth date</li>
+                        <li>Birth place</li>
+                        <li>Death date</li>
+                        <li>Death place</li>
+                    </ul>
+                </div>
+
+                <div class="pedigree-box person-three">
+                    <p>3  Mother's Name</p>
+                    <p><strong>Mother</strong></p>
+                    <ul>
+                        <li>Birth date</li>
+                        <li>Birth place</li>
+                        <li>Death date</li>
+                        <li>Death place</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Grandparents -->
+            <div class="grandparents">
+
+                <div class="pedigree-box person-four">
+                    <p>4  Father of no. 2's Name</p>
+                    <p><strong>Father of no. 2<br>(paternal grandfather)</strong></p>
+                    <ul>
+                        <li>Birth date</li>
+                        <li>Birth place</li>
+                        <li>Marriage date</li>
+                        <li>Marriage place</li>
+                        <li>Death date</li>
+                        <li>Death place</li>
+                    </ul>
+                </div>
+
+                <div class="pedigree-box person-five">
+                    <p>5 Mother of no. 2's Name</p>
+                    <p><strong>Mother of no. 2<br>(paternal grandmother)</strong></p>
+                    <ul>
+                        <li>Birth date</li>
+                        <li>Birth place</li>
+                        <li>Death date</li>
+                        <li>Death place</li>
+                    </ul>
+                </div>
+
+                <div class="pedigree-box person-six">
+                    <p>6 Father of no. 3's Name</p>
+                    <p><strong>Father of no. 3<br>(maternal grandfather)</strong></p>
+                    <ul>
+                        <li>Birth date</li>
+                        <li>Birth place</li>
+                        <li>Marriage date</li>
+                        <li>Marriage place</li>
+                        <li>Death date</li>
+                        <li>Death place</li>
+                    </ul>
+                </div> 
+
+                <div class="pedigree-box person-seven">
+                    <p>7 Mother of no. 3's Name</p>
+                    <p><strong>Mother of no. 3<br>(maternal grandmother)</strong></p>
+                    <ul>
+                        <li>Birth date</li>
+                        <li>Birth place</li>
+                        <li>Death date</li>
+                        <li>Death place</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Great Grandparents -->
+            <div class="great-grandparents">
+
+                <div class="pedigree-box person-eight">
+                    <p>8  Father of no. 4's Name</p>
+                    <p><strong>Father of no. 4<br>(paternal great grandfather)</strong></p>
+                    <ul>
+                        <li>Birth date</li>
+                        <li>Birth place</li>
+                        <li>Marriage date</li>
+                        <li>Marriage place</li>
+                        <li>Death date</li>
+                        <li>Death place</li>
+                    </ul>
+                </div>
+
+                <div class="pedigree-box person-nine">
+                    <p>9 Mother of no. 4's Name</p>
+                    <p><strong>Mother of no. 4<br>(paternal great grandmother)</strong></p>
+                    <ul>
+                        <li>Birth date</li>
+                        <li>Birth place</li>
+                        <li>Death date</li>
+                        <li>Death place</li>
+                    </ul>
+                </div>
+
+                <div class="pedigree-box person-ten">
+                    <p>10 Father of no. 5's Name</p>
+                    <p><strong>Father of no. 5<br>(paternal great grandfather)</strong></p>
+                    <ul>
+                        <li>Birth date</li>
+                        <li>Birth place</li>
+                        <li>Marriage date</li>
+                        <li>Marriage place</li>
+                        <li>Death date</li>
+                        <li>Death place</li>
+                    </ul>
+                </div>
+
+                <div class="pedigree-box person-eleven">
+                    <p>11 Mother of no. 5's Name</p>
+                    <p><strong>Mother of no. 5<br>(paternal great grandmother)</strong></p>
+                    <ul>
+                        <li>Birth date</li>
+                        <li>Birth place</li>
+                        <li>Death date</li>
+                        <li>Death place</li>
+                    </ul>
+                </div>
+
+                <div class="pedigree-box person-twelve">
+                    <p>12  Father of no. 6's Name</p>
+                    <p><strong>Father of no. 6<br>(maternal great grandfather)</strong></p>
+                    <ul>
+                        <li>Birth date</li>
+                        <li>Birth place</li>
+                        <li>Marriage date</li>
+                        <li>Marriage place</li>
+                        <li>Death date</li>
+                        <li>Death place</li>
+                    </ul>
+                </div>
+
+                <div class="pedigree-box person-thirteen">
+                    <p>13 Mother of no. 6's Name</p>
+                    <p><strong>Mother of no. 6<br>(maternal great grandmother)</strong></p>
+                    <ul>
+                        <li>Birth date</li>
+                        <li>Birth place</li>
+                        <li>Death date</li>
+                        <li>Death place</li>
+                    </ul>
+                </div>
+
+                <div class="pedigree-box person-fourteen">
+                    <p>14 Father of no. 7's Name</p>
+                    <p><strong>Father of no. 7<br>(maternal great grandfather)</strong></p>
+                    <ul>
+                        <li>Birth date</li>
+                        <li>Birth place</li>
+                        <li>Marriage date</li>
+                        <li>Marriage place</li>
+                        <li>Death date</li>
+                        <li>Death place</li>
+                    </ul>
+                </div>
+
+                <div class="pedigree-box person-fifteen">
+                    <p>15 Mother of no. 7's Name</p>
+                    <p><strong>Mother of no. 7<br>(maternal great grandmother)</strong></p>
+                    <ul>
+                        <li>Birth date</li>
+                        <li>Birth place</li>
+                        <li>Death date</li>
+                        <li>Death place</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+    </main>
+</body>

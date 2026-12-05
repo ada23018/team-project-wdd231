@@ -1,3 +1,6 @@
+import { sortPeople } from "./people-sort.mjs";
+import { loadPeople, savePeople } from "./people-storage.mjs";
+
 let countries = [];
 
 async function loadCountries() {
@@ -19,8 +22,12 @@ const personId = params.get("id");
 
 console.log(personId);
 
-const savedPeople = localStorage.getItem("people");
-const people = JSON.parse(savedPeople) || [];
+// const savedPeople = localStorage.getItem("people");
+// const people = JSON.parse(savedPeople) || [];
+
+const people = loadPeople();
+
+const sortedPeople = [...people].sort(sortPeople);
 
 const selectedPerson = people.find(function(person) {
     return person.id === personId;
@@ -58,17 +65,40 @@ async function displayPerson() {
 
         const spouse = document.querySelector("#spouse");
 
-        people.forEach(function(person) {
+        sortedPeople.forEach(function(person) {
             if (person.id !== selectedPerson.id) {
                 const option = document.createElement("option");
                 option.value = person.id;
-                option.textContent = person.firstName + " " + person.lastName;
+                option.textContent = person.lastName + ", " + person.firstName;
                 spouse.appendChild(option);
             }
         });
         if (selectedPerson.spouseIds && selectedPerson.spouseIds.length > 0) {
             spouse.value = selectedPerson.spouseIds[0];
         }
+
+        const father = document.querySelector("#father");
+        const mother = document.querySelector("#mother");
+
+        sortedPeople.forEach(function(person) {
+            if (person.id !== selectedPerson.id) {
+                const option = document.createElement("option");
+                option.value = person.id;
+                option.textContent = person.lastName + ", " + person.firstName;
+                father.appendChild(option);
+            }
+        })
+        sortedPeople.forEach(function(person) {
+            if (person.id !== selectedPerson.id) {
+                const option = document.createElement("option");
+                option.value = person.id;
+                option.textContent = person.lastName + ", " + person.firstName;
+                mother.appendChild(option);
+            }
+        })
+
+        father.value = selectedPerson.fatherId || "";
+        mother.value = selectedPerson.motherId || "";
 
         birthCountry.value = selectedPerson.birthCountry;
 
@@ -191,6 +221,24 @@ async function displayPerson() {
         if (selectedPerson.burialState) {
             document.querySelector("#burialState").value = selectedPerson.burialState;
         }
+        let fatherName = "Unknown";
+        let motherName = "Unknown";
+
+        const fatherPerson = people.find(function(person) {
+            return person.id === selectedPerson.fatherId;
+        });
+
+        if (fatherPerson) {
+            fatherName = fatherPerson.firstName + " " + fatherPerson.lastName;
+        }
+
+        const motherPerson = people.find(function(person) {
+            return person.id === selectedPerson.motherId;
+        });
+
+        if (motherPerson) {
+            motherName = motherPerson.firstName + " " + motherPerson.lastName;
+        }
         personInformation.innerHTML = `
             <h3>${selectedPerson.firstName} ${selectedPerson.lastName}</h3>
             <p>Gender: ${selectedPerson.gender}</p>
@@ -202,6 +250,8 @@ async function displayPerson() {
             <p>Spouse: ${spouseName}</p>
             <p>Marriage Date: ${selectedPerson.marriageDate}</p>
             <p>Marriage Place: ${selectedPerson.marriageCity}, ${selectedPerson.marriageState}, ${getCountryName(selectedPerson.marriageCountry)}</p>
+            <p>Father: ${fatherName}</p>
+            <p>Mother: ${motherName}</p>
             <p>Death Date: ${selectedPerson.deathDate}</p>
             <p>Death Place: ${selectedPerson.deathCity}, ${selectedPerson.deathState}, ${getCountryName(selectedPerson.deathCountry)}</p>
             <p>Burial Date: ${selectedPerson.burialDate}</p>
@@ -258,6 +308,8 @@ personForm.addEventListener("submit", function(event) {
         selectedPerson.burialCity = document.querySelector("#burialCity").value;
         selectedPerson.burialState = document.querySelector("#burialState").value;
         selectedPerson.burialCountry = document.querySelector("#burialCountry").value;
+        selectedPerson.fatherId = document.querySelector("#father").value;
+        selectedPerson.motherId = document.querySelector("#mother").value;
 
         const spouseId = document.querySelector("#spouse").value;
         let oldSpouseId = "";
@@ -294,7 +346,8 @@ personForm.addEventListener("submit", function(event) {
             }
         }
         
-        localStorage.setItem("people", JSON.stringify(people));
+        // localStorage.setItem("people", JSON.stringify(people));
+        savePeople(people);
         displayPerson();
         submitModal.setAttribute("aria-hidden", "false");
         submitModal.classList.add("show");
@@ -328,4 +381,7 @@ https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams
 https://www.w3schools.com/jsref/dom_obj_param.asp
 https://www.w3schools.com/tags/tag_param.asp
 https://www.w3schools.com/jsref/jsref_string_padstart.asp
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax
+https://dev.to/marinamosti/understanding-the-spread-operator-in-javascript-485j
+https://www.w3schools.com/react/react_es6_spread.asp
 */

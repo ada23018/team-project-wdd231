@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Heritage Explorer</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles/pedigree.css">
     <script src="main.js" defer></script>
 </head>
 
@@ -23,28 +24,240 @@
             </ul>
         </nav>
     </header>
-    <main id="main-content" role="main">
+    <main id="main-content">
+
+        <div class="print-controls">
+            <button type="button" id="print-chart">Print</button>
+        </div>
         
         <section class="pedigree-search" aria-label="Find starting person">
-            <h2>Find Person No. 1</h2>
+            <h3 id="find-person-title">Find Person No. 1</h3>
             <label for="person-search">Search for a person:</label>
             <input type="search" id="person-search" placeholder="Enter a name">
             <button type="button" id="search-person">Search</button>
         </section>
 
         <section class="pedigree-chart" aria-label="Pedigree Chart">
+            <h2 id="page-title">Pedigree Chart</h2>
             <div id="top-chart-info">
-                <h2>Pedigree Chart</h2>
+                <p>Chart no.: 1</p>
+                <p>No. 1 on this chart also found on:</p>
+                <p>Chart: 5</p>
                 <p id="todaysDate"></p>
-                <p>Pedigree chart no. _____</p>
-                <p>No 1 on this chart also found on:</p>
-                <p>Chart _____</p>
-                <p>Position _____</p>
             </div>
 
-            <div id="person-container">
+            <!--<div id="person-container">
 
-            </div>
+            </div>-->
+            <div class="pedigree-grid">
+                
+                <section class="immediate-family">
+                    
+                    <div class="person-card person-two">
+                        <p id="person-two-name">2. <!--name placeholder--> John Montgomomery Wright</p>
+                        <p><strong>Father</strong></p>
+                        <ul>
+                            <li>Birth date: 17 April 1833</li>
+                            <li>Birth place: Dryfesdale, Dumfriesshire, Scotland</li>
+                            <li>Marriage date: 5 September 1862</li>
+                            <li>Marriage place: Wedderburn, Victoria, Australia</li>
+                            <li>Death date: 7 August 1897</li>
+                            <li>Death place: Naseby, Otago, New Zealand</li>
+                        </ul>
+                    </div>
+
+                    <div class="person-card person-one">
+                        <p id="person-one-name">1. <!--name placeholder--> Wilhelmina Isabella Wright</p>
+                        <p><strong>Selected Person</strong></p>
+                        <ul>
+                            <li>Birth date: 24 June 1868</li>
+                            <li>Birth place: Naseby, Central Otago, New Zealand</li>
+                            <li>Marriage date: 24 June 1898</li>
+                            <li>Marriage place: Salt Lake City, Salt Lake, Utah, United States</li>
+                            <li>Death date: 2 May 1919</li>
+                            <li>Death place: Provo, Utah, Utah, United States</li>
+                        </ul>
+                    </div>
+
+                    <div class="person-card person-one-spouse">
+                        <p id="person-one-spouse-name">Joseph Heber Hammond<!--spouse name placeholder--></p>
+                        <p><strong>Spouse</strong></p>
+                        <ul>
+                            <li>Birth date: 21 October 1868</li>
+                            <li>Birth place: Huntsville, Weber, Utah Territory, United States</li>
+                            <li>Death date: 30 September 1952</li>
+                            <li>Death place: Salt Lake City, Salt Lake, Utah, United States</li>
+                        </ul>
+                    </div>
+
+
+                    <div class="person-card person-three">
+                        <p id="person-three-name">3 Jessie Cunningham Falconer<!--name placeholder--></p>
+                        <p><strong>Mother</strong></p>
+                        <ul>
+                            <li>Birth date: March 1829</li>
+                            <li>Birth place: Glenfernis, Ardclach, Nairnshire, Scotland</li>
+                            <li>Death date: 3 October 1913</li>
+                            <li>Death place: Dunedin, Otago, New Zealand</li>
+                        </ul>
+                    </div>
+
+                </section>
+                
+                <section class="grandparents">
+                    
+                    <div class="person-card person-four">
+                        <p id="person-four-name">4 name placeholder</p>
+                        <p><strong>Father of no.2<br>(paternal grandfather)</strong></p>
+                        <ul>
+                            <li>Birth date</li>
+                            <li>Birth place</li>
+                            <li>Marriage date</li>
+                            <li>Marriage place</li>
+                            <li>Death date</li>
+                            <li>Death place</li>
+                        </ul>
+                    </div>
+
+                    <div class="person-card person-five">
+                        <p id="person-five-name">5 name placeholder</p>
+                        <p><strong>Mother of no. 2<br>(paternal grandmother)</strong></p>
+                        <ul>
+                            <li>Birth date</li>
+                            <li>Birth place</li>
+                            <li>Death date</li>
+                            <li>Death place</li>
+                        </ul>
+                    </div>
+
+                    <div class="person-card person-six">
+                        <p id="person-six-name">6 name placeholder</p>
+                        <p><strong>Father of no. 3<br>(maternal grandfather)</strong></p>
+                        <ul>
+                            <li>Birth date</li>
+                            <li>Birth place</li>
+                            <li>Marriage date</li>
+                            <li>Marriage place</li>
+                            <li>Death date</li>
+                            <li>Death place</li>
+                        </ul>
+                    </div>
+
+
+                    <div class="person-card person-seven">
+                        <p id="person-seven-name">7 name placeholder</p>
+                        <p><strong>Mother of no. 3<br>(maternal grandmother)</strong></p>
+                        <ul>
+                            <li>Birth date</li>
+                            <li>Birth place</li>
+                            <li>Death date</li>
+                            <li>Death place</li>
+                        </ul>
+                    </div>
+
+                </section>
+
+                <section class="great-grandparents">
+                    
+                    <div class="person-card person-eight">
+                        <p  id="person-eight-name">8 name placeholder</p>
+                        <p><strong>Father of no.4<br>(paternal great grandfather)</strong></p>
+                        <ul>
+                            <li>Birth date</li>
+                            <li>Birth place</li>
+                            <li>Marriage date</li>
+                            <li>Marriage place</li>
+                            <li>Death date</li>
+                            <li>Death place</li>
+                        </ul>
+                    </div>
+
+                    <div class="person-card person-nine">
+                        <p id="person-nine-name">9 name placeholder</p>
+                        <p><strong>Mother of no. 4<br>(paternal great grandmother)</strong></p>
+                        <ul>
+                            <li>Birth date</li>
+                            <li>Birth place</li>
+                            <li>Death date</li>
+                            <li>Death place</li>
+                        </ul>
+                    </div>
+
+                    <div class="person-card person-ten">
+                        <p  id="person-ten-name">10 name placeholder</p>
+                        <p><strong>Father of no. 5<br>(paternal great grandfather)</strong></p>
+                        <ul>
+                            <li>Birth date</li>
+                            <li>Birth place</li>
+                            <li>Marriage date</li>
+                            <li>Marriage place</li>
+                            <li>Death date</li>
+                            <li>Death place</li>
+                        </ul>
+                    </div>
+                                        
+                    <div class="person-card person-eleven">
+                        <p  id="person-eleven-name">11 name placeholder</p>
+                        <p><strong>Mother of no. 5<br>(paternal great grandmother)</strong></p>
+                        <ul>
+                            <li>Birth date</li>
+                            <li>Birth place</li>
+                            <li>Death date</li>
+                            <li>Death place</li>
+                        </ul>
+                    </div>
+
+                    <div class="person-card person-twelve">
+                        <p id="person-twelve-name">12 name placeholder</p>
+                        <p><strong>Father of no. 6<br>(maternal great grandfather)</strong></p>
+                        <ul>
+                            <li>Birth date</li>
+                            <li>Birth place</li>
+                            <li>Marriage date</li>
+                            <li>Marriage place</li>
+                            <li>Death date</li>
+                            <li>Death place</li>
+                        </ul>
+                    </div>
+
+                    <div class="person-card person-thirteen">
+                        <p id="person-thirteen-name">13 name placeholder</p>
+                        <p><strong>Mother of no. 6<br>(maternal great grandmother)</strong></p>
+                        <ul>
+                            <li>Birth date</li>
+                            <li>Birth place</li>
+                            <li>Death date</li>
+                            <li>Death place</li>
+                        </ul>
+                    </div>
+
+                    <div class="person-card person-fourteen">
+                        <p id="person-fourteen-name">14 name placeholder</p>
+                        <p><strong>Father of no. 7<br>(maternal great grandfather)</strong></p>
+                        <ul>
+                            <li>Birth date</li>
+                            <li>Birth place</li>
+                            <li>Marriage date</li>
+                            <li>Marriage place</li>
+                            <li>Death date</li>
+                            <li>Death place</li>
+                        </ul>
+                    </div>
+
+                    <div class="person-card person-fifteen">
+                        <p id="person-fifteen-name">15 name placeholder</p>
+                        <p><strong>Mother of no. 7<br>(maternal great grandmother)</strong></p>
+                        <ul>
+                            <li>Birth date</li>
+                            <li>Birth place</li>
+                            <li>Death date</li>
+                            <li>Death place</li>
+                        </ul>
+                    </div>
+
+                </section>
+
+           </div>
         </section>
     </main>
 </body>

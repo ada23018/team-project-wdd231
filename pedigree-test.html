@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="styles/pedigree-test.css">
     <script src="main.js" defer></script>
+    <script type="module" src="js/pedigree-test.js" defer></script>
 </head>
 
 <body>
@@ -32,9 +33,9 @@
         
         <section class="pedigree-search" aria-label="Find starting person">
             <h3 id="find-person-title">Find Person No. 1</h3>
-            <label for="person-search">Search for a name:</label>
+            <label for="person-search">Search by name, year, or country:</label>
             <input type="search" id="person-search" placeholder="Enter a name">
-            <button type="button" id="search-person">Search</button>
+            <div id="search-results"></div>
         </section>
 
         <section class="pedigree-chart-info" aria-label="Pedigree Chart">

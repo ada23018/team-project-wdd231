@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles/family-group.css">
+    <script src="main.js" defer></script>
+    <script src="js/family-group.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <img src="images/tree.png" alt="tree logo">
+        <h1>Heritage Explorer</h1>
+        <nav>
+            <ul class="main-nav">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="people.html">People</a></li>
+                <li><a href="pedigree.html">Pedigree</a></li>
+                <li><a href="family-group.html">Record</a></li>
+                <li><a href="heritage.html">Heritage</a></li>
+            </ul>
+        </nav>
+    </header>
+    <button id="print-record">Print</button>
+    <main id="main-content" role="main">
+        <div class="record-heading">
+            <h2>Family Group Record</h2>
+            <section id="record-info">
+                <p>Family group record number: <span id="record-number"></span></p>
+                <p>Page <span id="page-number"></span> of <span id="total-pages"></span></p>
+            </section>
+        </div>
+
+        <!-- HUSBAND  -->
+        <section class="husband-section">
+            <table class="husband-table" border="1">
+                    <colgroup>
+                        <col class="narrow-column">
+                        <col>
+                        <col>
+                        <col>
+                        <col>
+                        <col>
+                    </colgroup>
+                <thead>
+                    <tr>
+                        <td colspan="6">
+                            <label for="husband-choice"><strong>Husband</strong></label>
+                            <select id="husband-choice">
+                                <option value="">Choose an option</option>
+                            </select>
+                            <br>
+                            <p id="husband-name" class="name"></p>
+                        </td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="8"></td>
+                        <td>
+                            <strong>Birth Date</strong><br>
+                            <span id="husband-birth-date"></span>
+                        </td>
+                        <td colspan="4"><strong>Birth Place</strong><br>
+                            <span id="husband-birth-country"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Christening Date</strong><br>
+                            <span id="husband-christening-date"></span>
+                        </td>
+                        <td colspan="4">
+                            <strong>Christening Place</strong><br>
+                            <span id="husband-christening-place"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Marriage Date</strong><br>
+                            <span id="husband-marriage-date"></span>
+                        </td>
+                        <td colspan="4">
+                            <strong>Marriage Place</strong><br>
+                            <span id="husband-marriage-place"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Death Date</strong><br>
+                            <span id="husband-death-date"></span>
+                        </td>
+                        <td colspan="4">
+                            <strong>Death Place</strong><br>
+                            <span id="husband-death-place"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Burial Date</strong><br>
+                            <span id="husband-burial-date"></span>
+                        </td>
+                        <td colspan="4">
+                            <strong>Burial Place</strong><br>
+                            <span id="husband-burial-place"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="4">
+                            <label for="husband-father-choice"><strong>Husband's Father</strong></label>
+                            <select id="husband-father-choice">
+                                <option value="">Choose a Father</option>
+                            </select>
+                            <br>
+                            <p id="husband-father-name" class="name"></p>
+                        </td>
+                        <td><span id="husband-father-status"></span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="4">
+                            <label for="husband-mother-choice"><strong>Husband's Mother</strong></label>
+                            <select id="husband-mother-choice">
+                                <option value="">Choose a Mother</option>
+                            </select>
+                            <br>
+                            <p id="husband-mother-name" class="name"></p>
+                        </td>
+                        <td><span id="husband-mother-status"></span></td>
+                    </tr>
+                    <tr class="empty-row">
+                        <td colspan="5"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- WIFE -->
+         <section class="wife-section">
+            <table class="wife-table" border="1">
+                    <colgroup>
+                        <col class="narrow-column">
+                        <col>
+                        <col>
+                        <col>
+                        <col>
+                        <col>
+                    </colgroup>
+                <thead>
+                    <tr>
+                        <td colspan="6">
+                            <label for="wife-choice"><strong>Wife</strong></label>
+                            <select id="wife-choice">
+                                <option value="">Choose an option</option>
+                            </select>
+                            <br>
+                            <p id="wife-name" class="name"></p>
+                        </td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="7"></td>
+                        <td>
+                            <strong>Birth Date</strong><br>
+                            <span id="wife-birth-date"></span>
+                        </td>
+                        <td colspan="4"><strong>Birth Place</strong><br>
+                            <span id="wife-birth-country"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Christening Date</strong><br>
+                            <span id="wife-christening-date"></span>
+                        </td>
+                        <td colspan="4">
+                            <strong>Christening Place</strong><br>
+                            <span id="wife-christening-place"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Death Date</strong><br>
+                            <span id="wife-death-date"></span>
+                        </td>
+                        <td colspan="4">
+                            <strong>Death Place</strong><br>
+                            <span id="wife-death-place"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Burial Date</strong><br>
+                            <span id="wife-burial-date"></span>
+                        </td>
+                        <td colspan="4">
+                            <strong>Burial Place</strong><br>
+                            <span id="wife-burial-place"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="4">
+                            <label for="wife-father-choice"><strong>Wife's Father</strong></label>
+                            <select id="wife-father-choice">
+                                <option value="">Choose a Father</option>
+                            </select>
+                            <br>
+                            <p id="wife-father-name" class="name"></p>
+                        </td>
+                        <td><span id="wife-father-status"></span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="4">
+                            <label for="wife-mother-choice"><strong>Wife's Mother</strong></label>
+                            <select id="wife-mother-choice">
+                                <option value="">Choose a Mother</option>
+                            </select>
+                            <br>
+                            <p id="wife-mother-name" class="name"></p>
+                        </td>
+                        <td><span id="wife-mother-status"></span></td>
+                    </tr>
+                    <tr class="empty-row">
+                        <td colspan="5"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- CHILD 1 -->
+        <section class="children-section">
+            <table class="children-table" border="1">
+                    <colgroup>
+                        <col class="narrow-column">
+                        <col>
+                        <col>
+                        <col>
+                        <col>
+                        <col>
+                    </colgroup>
+                <thead>
+                    <tr>
+                        <th colspan="6">Children</th>
+                    </tr>
+                    <tr>
+                        <td><strong>1</strong></td>
+                        <td colspan="4">
+                            <label for="child1-choice"><strong>Name</strong></label>
+                            <select id="child1-choice">
+                                <option value="">Choose an option</option>
+                            </select>
+                            <br>
+                            <p id="child1-name" class="name"></p>
+                        </td>
+                        <td id="child1-gender">☐ Male<br>☐ Female</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="5"></td>
+                        <td>
+                            <strong>Birth Date</strong><br>
+                            <span id="child1-birth-date"></span>
+                        </td>
+                        <td colspan="4"><strong>Birth Place</strong><br>
+                            <span id="child1-birth-country"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Christening Date</strong><br>
+                            <span id="child1-christening-date"></span>
+                        </td>
+                        <td colspan="4">
+                            <strong>Christening Place</strong><br>
+                            <span id="child1-christening-place"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Marriage Date</strong><br>
+                            <span id="child1-marriage-date"></span>
+                        </td>
+                        <td colspan="2">
+                            <strong>Marriage Place</strong><br>
+                            <span id="child1-marriage-place"></span>
+                        </td>
+                        <td colspan="2">
+                            <strong>Spouse</strong><br>
+                            <span id="child1-spouse"></span>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <strong>Death Date</strong><br>
+                            <span id="child1-death-date"></span>
+                        </td>
+                        <td colspan="4">
+                            <strong>Death Place</strong><br>
+                            <span id="child1-death-place"></span>
+                        </td>
+                    </tr>
+
+                    <tr class="empty-row">
+                        <td colspan="5"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- CHILD 2 -->
+        <section class="children-section">
+            <table class="children-table" border="1">
+                    <colgroup>
+                        <col class="narrow-column">
+                        <col>
+                        <col>
+                        <col>
+                        <col>
+                        <col>
+                    </colgroup>
+                <thead>
+                    <tr>
+                        <td><strong>2</strong></td>
+                        <td colspan="4">
+                            <label for="child2-choice"><strong>Name</strong></label>
+                            <select id="child2-choice">
+                                <option value="">Choose an option</option>
+                            </select>
+                            <br>
+                            <p id="child2-name" class="name"></p>
+                        </td>
+                        <td id="child2-gender">☐ Male<br>☐ Female</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="5"></td>
+                        <td>
+                            <strong>Birth Date</strong><br>
+                            <span id="child2-birth-date"></span>
+                        </td>
+                        <td colspan="4"><strong>Birth Place</strong><br>
+                            <span id="child2-birth-country"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Christening Date</strong><br>
+                            <span id="child2-christening-date"></span>
+                        </td>
+                        <td colspan="4">
+                            <strong>Christening Place</strong><br>
+                            <span id="child2-christening-place"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Marriage Date</strong><br>
+                            <span id="child2-marriage-date"></span>
+                        </td>
+                        <td colspan="2">
+                            <strong>Marriage Place</strong><br>
+                            <span id="child2-marriage-place"></span>
+                        </td>
+                        <td colspan="2">
+                            <strong>Spouse</strong><br>
+                            <span id="child2-spouse"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Death Date</strong><br>
+                            <span id="child2-death-date"></span>
+                        </td>
+                        <td colspan="4">
+                            <strong>Death Place</strong><br>
+                            <span id="child2-death-place"></span>
+                        </td>
+                    </tr>
+
+                    <tr class="empty-row">
+                        <td colspan="5"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+</body>
+
+</html>

@@ -1,3 +1,4 @@
+/* Family Group Record print stylesheet */
 
 /* Standard US Letter paper */
 @page {
@@ -5,49 +6,54 @@
     margin: 0.4in;
 }
 
-/* General page setup */
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    font-size: 10pt;
-    color: #222;
-}
-/* Section headings */
-h3, h4 {
-    margin: 4px 0;
-}
-
-/* Tables */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-}
-
-th, td {
-    border: 1px solid #999;
-    padding: 4px;
-    text-align: left;
-    vertical-align: top;
-    overflow-wrap: break-word;
-}
-
-.narrow-column {
-    width: 4%;
-}
-.empty-row {
-    height: 70px;
-}
-
-/* Print settings */
 @media print {
+
+    /* General page setup (matches the previous print output) */
     body {
+        margin: 0;
+        font-family: Arial, sans-serif;
         font-size: 9pt;
+        line-height: 1.6;
+        color: #222;
+        background-color: #fff;
     }
+
+    /* Section headings */
+    h3,
+    h4 {
+        margin: 4px 0;
+    }
+
+    /* Remove the on-screen app chrome and card styling */
+    header,
+    footer,
+    .skip-link,
+    nav,
+    #print-record {
+        display: none !important;
+    }
+
+    main {
+        display: block;
+        max-width: none;
+        margin: 0;
+        padding: 1rem;
+    }
+
+    .card,
+    .record-card {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+    }
+
+    .record-toolbar {
+        display: block;
+        margin: 0;
+    }
+
     .record-heading {
         display: flex;
         flex-direction: row;
@@ -55,6 +61,13 @@ th, td {
         align-items: center;
         gap: 15px;
         width: 100%;
+    }
+
+    .record-heading h2 {
+        margin: 0;
+        font-size: 1.5em;
+        white-space: nowrap;
+        color: #222;
     }
 
     #record-info {
@@ -72,19 +85,61 @@ th, td {
         white-space: nowrap;
     }
 
-    .record-heading h2 {
-        margin: 0;
-        white-space: nowrap;
-    }
-    header,
-    #print-record {
-        display: none;
-    }
+    /* Dropdowns and their labels are replaced by the plain text name */
     select,
     label[for] {
         display: none;
     }
+
+    .name {
+        margin: 0;
+        font-weight: normal;
+        color: #222;
+    }
+
+    /* Tables */
+    .table-scroll {
+        overflow: visible !important;
+    }
+
+    .record-card table {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    th,
+    td {
+        padding: 4px;
+        text-align: left;
+        vertical-align: top;
+        overflow-wrap: break-word;
+        border: 1px solid #999 !important;
+        background-color: #fff !important;
+        color: #222 !important;
+    }
+
+    thead td {
+        background-color: #fff !important;
+        color: #222 !important;
+        font-weight: normal;
+    }
+
+    /* Children table heading keeps the original green bar */
+    thead th {
+        background-color: #628e28 !important;
+        color: #fff !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .narrow-column {
+        width: 4%;
+    }
+
     .empty-row {
-    height: 20px;
+        height: 20px;
     }
 }

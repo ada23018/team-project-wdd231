@@ -1,117 +1,466 @@
+/* Heritage Explorer global styles */
+
+:root {
+    --color-deep-walnut: #4c2e05;
+    --color-dusty-olive: #7a8450;
+    --color-dry-sage: #aebd93;
+    --color-celadon: #bee7b8;
+    --color-rosy-granite: #95969d;
+
+    --bg-color: var(--color-celadon);
+    --surface-color: var(--color-dry-sage);
+    --surface-tint: var(--color-celadon);
+    --text-color: var(--color-deep-walnut);
+    --border-color: var(--color-dusty-olive);
+    --header-bg: var(--color-deep-walnut);
+    --header-text: var(--color-celadon);
+
+    /* Chart palette */
+    --chart-1: #628e28;
+    --chart-2: #2F6F4F;
+    --chart-3: #8BAA5A;
+    --chart-4: #BFCC94;
+
+    --radius: 10px;
+    --radius-sm: 6px;
+}
+
+/* Base */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, Helvetica, sans-serif;
     margin: 0;
-    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
     line-height: 1.6;
-    color: #1c6238;
+    color: var(--text-color);
+    background-color: var(--bg-color);
 }
 
-header,
-footer {
-    padding: 1rem;
-    text-align: center;
-    background-color: #628e28;
-    /*background-color: #396a1d;*/
-    color: white;
+h1,
+h2,
+h3,
+h4 {
+    line-height: 1.25;
+    color: var(--text-color);
 }
 
-header img {
-    max-width: 70px;
+a {
+    color: var(--color-deep-walnut);
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-deep-walnut);
+    outline-offset: 2px;
+}
+
+.site-header :focus-visible,
+.site-footer :focus-visible {
+    outline-color: var(--color-celadon);
+}
+
+/* Skip link stays hidden until it receives keyboard focus */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-deep-walnut);
+    color: var(--color-celadon);
+    padding: 0.55rem 1rem;
+    border-radius: 0 0 var(--radius-sm) 0;
+}
+
+.skip-link:focus {
+    left: 0;
+}
+
+/* Header and nav */
+
+.site-header {
+    background-color: var(--header-bg);
+    color: var(--header-text);
+    padding: 0.85rem 1rem;
+}
+
+.header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-right: auto;
+}
+
+.brand img {
+    width: 48px;
     height: auto;
+    display: block;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 1.3rem;
+    letter-spacing: 0.02em;
+    color: var(--header-text);
+}
+
+/* Mobile menu */
+.nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.75rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--header-text);
+    background-color: transparent;
+    border: 1px solid var(--header-text);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.nav-toggle:hover,
+.nav-toggle[aria-expanded="true"] {
+    background-color: var(--color-dusty-olive);
+    border-color: var(--color-dusty-olive);
+}
+
+.nav-toggle-icon {
+    font-size: 1.05rem;
+    line-height: 1;
+}
+
+.nav-toggle .icon-close {
+    display: none;
+}
+
+.site-header.nav-open .nav-toggle .icon-open {
+    display: none;
+}
+
+.site-header.nav-open .nav-toggle .icon-close {
+    display: inline;
+}
+
+/* Collapsed dropdown panel */
+.site-nav {
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.28s ease;
+}
+
+.site-header.nav-open .site-nav {
+    max-height: 24rem;
 }
 
 .main-nav {
-    display: grid;
-    grid-template-columns: 100px 100px 100px 100px 100px;
-    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0 0 0.35rem;
     list-style: none;
-    padding: 0;
-}
-
-.main-nav li {
-    padding: 2px;
 }
 
 .main-nav a {
+    display: block;
+    padding: 0.7rem 0.85rem;
+    border-radius: var(--radius-sm);
+    color: var(--header-text);
+    font-weight: 600;
     text-decoration: none;
-    color: white;
 }
 
-.pedigree-chart {
-    padding: 1rem;
+.main-nav a:hover {
+    background-color: var(--color-dusty-olive);
+}
+
+.main-nav a[aria-current="page"] {
+    background-color: var(--color-celadon);
+    color: var(--color-deep-walnut);
+}
+
+@media (min-width: 700px) {
+    .nav-toggle {
+        display: none;
+    }
+
+    .site-nav,
+    .site-header.nav-open .site-nav {
+        width: auto;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .main-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        padding: 0;
+    }
+
+    .main-nav a {
+        padding: 0.5rem 0.9rem;
+        border-radius: 999px;
+    }
+}
+
+/* Page layout */
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 2.5rem;
+}
+
+.card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+}
+
+.card-title {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+}
+
+.card-heading-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.card-heading-row .card-title {
     margin: 0;
 }
+
+.meta-text {
+    margin: 0.15rem 0;
+    font-size: 0.9rem;
+}
+
+.site-footer {
+    background-color: var(--color-deep-walnut);
+    color: var(--color-celadon);
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.85rem;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* Buttons */
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--color-deep-walnut);
+    border-radius: var(--radius-sm);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--color-deep-walnut);
+    color: var(--color-celadon);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-dusty-olive);
+    border-color: var(--color-dusty-olive);
+    color: var(--color-celadon);
+}
+
+.btn-secondary {
+    background-color: var(--color-celadon);
+    color: var(--color-deep-walnut);
+    border-color: var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-dry-sage);
+}
+
+/* Forms */
 
 form {
     display: flex;
     flex-direction: column;
-    border: 2px solid #a2bea6;
-    border-radius: 8px;
-    padding: 1rem;
+    gap: 0.15rem;
 }
 
-form label {
+label {
+    display: block;
     margin-top: 0.75rem;
-    margin-bottom: 0.25rem;
-    font-weight: bold;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
 }
 
-form input,
-form select {
-    padding: 0.65rem;
-    border: 1px solid #aab8c2;
-    border-radius: 5px;
-    font: inherit;
-    background-color: #fff;
-    box-sizing: border-box;
+input[type="text"],
+input[type="date"],
+input[type="number"],
+input[type="search"],
+select {
     width: 100%;
-    color: #3e673b;
+    max-width: 32rem;
+    padding: 0.6rem 0.7rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font: inherit;
+    color: var(--text-color);
+    background-color: var(--surface-tint);
 }
 
-form input:focus,
-form select:focus {
-    outline: 2px solid #1c6238;
+input[type="text"]:focus,
+input[type="date"]:focus,
+input[type="number"]:focus,
+input[type="search"]:focus,
+select:focus {
+    outline: 3px solid var(--color-deep-walnut);
     outline-offset: 1px;
 }
 
-#formButton {
-    padding: 1em;
+input[type="radio"] {
+    accent-color: var(--color-deep-walnut);
+}
+
+fieldset {
+    margin: 1rem 0 0;
+    padding: 0.75rem 1rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+}
+
+legend {
+    padding: 0 0.35rem;
+    font-weight: 700;
+}
+
+fieldset label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.35rem 0;
+    font-weight: 400;
+}
+
+fieldset input[type="radio"] {
+    width: auto;
     margin: 0;
-    margin-top: 15px;
-    background-color: #628e28;
-    color: white;
 }
 
-#main-content {
-    padding: 1rem;
+dialog input,
+dialog select {
+    max-width: 100%;
+}
+
+form>button {
+    align-self: flex-start;
+    margin-top: 1rem;
+}
+
+.dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+}
+
+.dialog-actions button {
     margin: 0;
 }
 
-.dashboard {
-    display: grid;
-    gap: 1rem;
+/* Tables */
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
 }
 
-.card {
-    background-color: white;
-    border: 1px solid #d1d1d1;
-    border-radius: 10px;
-    padding: 1rem;
-    box-shadow: 2px 2px 5px rgba(0, 0, 0, .1);
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--surface-tint);
 }
+
+th,
+td {
+    padding: 0.55rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: break-word;
+    border: 1px solid var(--border-color);
+}
+
+th {
+    font-weight: 700;
+    color: var(--color-celadon);
+    background-color: var(--color-deep-walnut);
+}
+
+/* Dashboard stats */
 
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    gap: 0.9rem;
 }
 
 .stat-box {
+    padding: 0.9rem 0.5rem;
     text-align: center;
-    background-color: #edf4e6;
-    border-radius: 10px;
-    padding: .5rem;
+    background-color: var(--surface-tint);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
 }
+
+.stat-box h3 {
+    margin: 0;
+    font-size: 1.9rem;
+}
+
+.stat-box p {
+    margin: 0.1rem 0 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+@media (min-width: 700px) {
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Pedigree preview */
 
 .tree-preview {
     display: flex;
@@ -121,19 +470,41 @@ form select:focus {
 
 .tree-level {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 10px;
+    gap: 0.6rem;
 }
 
 .tree-person {
-    background: #628e28;
-    color: white;
-    padding: 10px;
-    border-radius: 8px;
+    padding: 0.5rem 0.85rem;
+    text-align: center;
+    font-weight: 600;
+    background-color: var(--surface-tint);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    animation: fadeInUp 0.6s ease both;
 }
 
-.tree-person {
-    animation: fadeInUp 1s ease;
+.tree-person.current {
+    color: var(--color-celadon);
+    background-color: var(--color-deep-walnut);
+    border-color: var(--color-deep-walnut);
+}
+
+.person-name {
+    display: block;
+    font-weight: 700;
+}
+
+.person-meta {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 400;
+}
+
+.tree-empty {
+    margin: 0;
+    font-style: italic;
 }
 
 @keyframes fadeInUp {
@@ -148,63 +519,467 @@ form select:focus {
     }
 }
 
+/* Heritage donut chart */
+
+.chart-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+}
+
 .donut-chart {
+    position: relative;
+    flex: 0 0 auto;
     width: 200px;
     height: 200px;
-
-    background:
-        conic-gradient(#628e28 0% 40%,
-            #2F6F4F 40% 70%,
-            #8BAA5A 70% 90%,
-            #BFCC94 90% 100%);
-
     border-radius: 50%;
-    position: relative;
+    background: var(--color-rosy-granite);
+}
+
+.donut-chart.is-empty {
+    background: var(--color-rosy-granite);
 }
 
 .donut-center {
-    width: 100px;
-    height: 100px;
-    background: white;
-    border-radius: 50%;
-
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background-color: #fff;
 }
+
+.legend {
+    flex: 1 1 220px;
+    min-width: 220px;
+    max-width: 420px;
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.9rem;
+    background-color: var(--surface-tint);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+}
+
+.legend-swatch {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    border: 1px solid rgba(76, 46, 5, 0.25);
+}
+
+.legend-empty {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.9rem;
+    font-style: italic;
+    background-color: var(--surface-tint);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+}
+
+/* People directory */
+
+.person-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.person-card {
+    padding: 0.8rem 0.9rem;
+    background-color: var(--surface-tint);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+}
+
+.person-card:hover,
+.person-card:focus-within {
+    border-color: var(--color-deep-walnut);
+}
+
+.person-card a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.person-card a:hover h4 {
+    text-decoration: underline;
+}
+
+.person-card h4 {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+}
+
+.person-card p {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+#person-display {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+}
+
+/* Person details */
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: minmax(150px, 200px) 1fr;
+    gap: 0.35rem 1rem;
+    margin: 0;
+}
+
+.detail-grid dt {
+    font-weight: 700;
+}
+
+.detail-grid dd {
+    margin: 0;
+}
+
+#person-information h3 {
+    margin: 0 0 0.75rem;
+}
+
+@media (max-width: 600px) {
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-grid dd {
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Pedigree page record card */
+
+#top-chart-info p {
+    margin: 0.15rem 0;
+}
+
+.person-box {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: var(--surface-tint);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+}
+
+.person-box h3 {
+    margin: 0 0 0.5rem;
+}
+
+.person-box p {
+    margin: 0.25rem 0;
+}
+
+@media (min-width: 700px) {
+    .person-box {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.25rem 1.5rem;
+    }
+
+    .person-box h3 {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Heritage country cards */
 
 .country-grid {
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 1rem;
 }
 
 .country-card {
-    border: 1px solid #ccc;
-    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
     padding: 1rem;
+    background-color: var(--surface-tint);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+}
+
+.country-card h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.country-card p {
+    margin: 0;
+}
+
+.country-percentage {
+    font-weight: 700;
+}
+
+.country-card .btn-secondary {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.country-card.empty-state {
+    grid-column: 1 / -1;
+}
+
+
+/* People born in a country */
+
+.modal-list {
+    display: grid;
+    gap: 0.35rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.modal-list li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding: 0.45rem 0.6rem;
+    background-color: var(--surface-tint);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+}
+
+.modal-list a {
+    font-weight: 600;
+}
+
+/* Dialogs */
+
+dialog {
+    position: relative;
+    width: min(560px, 92vw);
+    max-height: 90vh;
+    overflow: auto;
+    padding: 1.5rem;
+    color: var(--text-color);
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+}
+
+dialog::backdrop {
+    background-color: rgba(76, 46, 5, 0.55);
+}
+
+dialog h3 {
+    margin: 0 0 0.75rem;
+}
+
+.dialog-close {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    padding: 0.2rem 0.5rem;
+    font: inherit;
+    font-size: 1.1rem;
+    line-height: 1;
+    color: var(--text-color);
+    background-color: var(--surface-tint);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
     cursor: pointer;
 }
 
-.country-card:hover {
-    background-color: #edf4e6;
+.dialog-close:hover {
+    background-color: var(--color-dry-sage);
 }
 
-@media (min-width: 768px) {
+/* Success overlay on the person details page */
+.submit-message {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-color: rgba(76, 46, 5, 0.55);
+}
 
-    .dashboard {
-        grid-template-columns: repeat(2, 1fr);
+.submit-message.show {
+    display: flex;
+}
+
+.submit-message #modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    padding: 1.5rem;
+    text-align: center;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+}
+
+.submit-message h2 {
+    margin: 0 0 0.5rem;
+}
+
+.submit-message p {
+    margin: 0;
+}
+
+.close-button {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.5rem;
+    padding: 0;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--text-color);
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Family group record page */
+
+.record-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.record-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+}
+
+.record-heading .card-title {
+    margin: 0;
+}
+
+#record-info p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.husband-section,
+.wife-section,
+.children-section {
+    margin-bottom: 1.5rem;
+}
+
+.children-section:last-child {
+    margin-bottom: 0;
+}
+
+.record-card table {
+    min-width: 640px;
+}
+
+.record-card td {
+    background-color: var(--surface-tint);
+}
+
+.record-card thead td {
+    background-color: var(--color-celadon);
+    font-weight: 600;
+}
+
+.record-card thead th {
+    color: var(--color-celadon);
+    background-color: var(--color-deep-walnut);
+}
+
+.record-card tbody tr:nth-child(even),
+.record-card tbody tr:hover {
+    background-color: transparent;
+}
+
+.record-card select {
+    max-width: none;
+    margin: 0.3rem 0;
+    padding: 0.3rem 0.4rem;
+    font-size: 0.85rem;
+}
+
+.record-card .name {
+    margin: 0.25rem 0 0;
+    font-weight: 600;
+}
+
+.narrow-column {
+    width: 4%;
+}
+
+.empty-row {
+    height: 70px;
+}
+
+/* Motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .tree-person {
+        animation: none;
     }
 
-    .stats-grid {
-        grid-template-columns: repeat(4, 1fr);
+    .site-nav,
+    .btn-primary,
+    .btn-secondary {
+        transition: none;
+    }
+}
+
+/* Print people directory */
+
+@media print {
+    body.print-directory * {
+        visibility: hidden;
     }
 
-    .country-grid {
-        grid-template-columns: repeat(2, 1fr);
+    body.print-directory #people-directory,
+    body.print-directory #people-directory * {
+        visibility: visible;
+    }
+
+    body.print-directory #people-directory {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: block;
+        width: 100%;
+    }
+
+    body.print-directory .person-card {
+        margin-bottom: 0.5rem;
+        background-color: #fff;
+        border: 1px solid #999;
+        break-inside: avoid;
     }
 }

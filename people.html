@@ -1,94 +1,89 @@
-<!--https://ada23018.github.io/team-project-wdd231/ -->
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Heritage Explorer</title>
+    <title>People: Heritage Explorer</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="styles/person-form.css">
-    <script src="main.js" defer></script>
-    <script type="module" src="js/person-form.js"></script>
+    <script type="module" src="js/main.js"></script>
 </head>
-<body>
-    <header>
-        <img src="images/tree.png" alt="tree logo">
-        <h1>Heritage Explorer</h1>
-        <nav>
-            <ul class="main-nav">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="people.html">People</a></li>
-                <li><a href="pedigree.html">Pedigree</a></li>
-                <li><a href="family-group.html">Record</a></li>
-                <li><a href="heritage.html">Heritage</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main id="main-content" role="main">
-        <section aria-label="Manage People">
-            <form id="person-form">
-                <h2>People</h2>
 
-                <label for="relativeChoice">Add or Load a Person:</label>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <img src="images/tree.png" alt="Heritage Explorer tree logo">
+                <h1>Heritage Explorer</h1>
+            </div>
+
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+                <span class="nav-toggle-icon icon-open" aria-hidden="true">☰</span>
+                <span class="nav-toggle-icon icon-close" aria-hidden="true">✕</span>
+                <span class="nav-toggle-label">Menu</span>
+            </button>
+
+            <nav class="site-nav" aria-label="Main">
+                <ul class="main-nav" id="main-nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="people.html" aria-current="page">People</a></li>
+                    <li><a href="pedigree.html">Pedigree</a></li>
+                    <li><a href="family-group.html">Record</a></li>
+                    <li><a href="heritage.html">Heritage</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="card" aria-labelledby="people-heading">
+            <h2 class="card-title" id="people-heading">People</h2>
+
+            <form id="person-form">
+                <label for="relativeChoice">Add or Load a Person</label>
                 <select id="relativeChoice" name="relativeChoice" required>
                     <option value="">Choose an Option</option>
                     <option value="new">Add a New Person</option>
                     <option value="existing">Load an Existing Person</option>
                 </select>
 
-                <div id="existing-people" hidden>
-                    <label for="person-list">Choose a Person:</label>
-                    <select id="person-list">
+                <div id="existing-people" class="form-section" hidden>
+                    <label for="person-list">Choose a Person</label>
+                    <select id="person-list" name="person-list">
                         <option value="">Select a Person</option>
                     </select>
                 </div>
+
                 <div id="person-display"></div>
 
                 <dialog id="person-modal">
                     <h3>Add a Person</h3>
                     <div id="person-fields">
-                        <label for="firstName">First Name:</label>
-                            <input type="text" id="firstName" name="firstName">
-                        <label for="lastName">Last Name:</label>
-                            <input type="text" id="lastName" name="lastName">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" required autocomplete="given-name">
+
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" required autocomplete="family-name">
+
                         <fieldset>
                             <legend>Gender</legend>
-
-                            <label>
-                                <input type="radio" name="gender" value="male" required>
-                                    Male
-                            </label>
-
-                            <label>
-                                <input type="radio" name="gender" value="female">
-                                Female
-                            </label>
-
-                            <label>
-                                <input type="radio" name="gender" value="unknown">
-                                Unknown
-                            </label>
+                            <label><input type="radio" name="gender" value="male" required> Male</label>
+                            <label><input type="radio" name="gender" value="female"> Female</label>
+                            <label><input type="radio" name="gender" value="unknown"> Unknown</label>
                         </fieldset>
 
                         <fieldset>
                             <legend>Status</legend>
-                            <label>
-                                <input type="radio" name="status" value="living" required>
-                                Living
-                            </label>
-                            <label>
-                                <input type="radio" name="status" value="deceased">
-                                Deceased
-                            </label>
-                            <label>
-                                <input type="radio" name="status" value="unknown">
-                                Unknown
-                            </label>
+                            <label><input type="radio" name="status" value="living" required> Living</label>
+                            <label><input type="radio" name="status" value="deceased"> Deceased</label>
+                            <label><input type="radio" name="status" value="unknown"> Unknown</label>
                         </fieldset>
-                    
+
                         <fieldset>
                             <legend>Birth Date</legend>
-                            <label for="birthMonth">Month:</label>
+                            <label for="birthMonth">Month</label>
                             <select id="birthMonth" name="birthMonth">
                                 <option value="">Select Month</option>
                                 <option value="1">January</option>
@@ -104,56 +99,52 @@
                                 <option value="11">November</option>
                                 <option value="12">December</option>
                             </select>
-                            <label for="birthDay">Day:</label>
+
+                            <label for="birthDay">Day</label>
                             <input type="number" id="birthDay" name="birthDay" min="1" max="31">
-                            <label for="birthYear">Year:</label>
-                            <input type="number" id="birthYear" name="birthYear">
+
+                            <label for="birthYear">Year</label>
+                            <input type="number" id="birthYear" name="birthYear" min="1" max="9999">
                         </fieldset>
 
-                        <label for="birthCountry">Birth Country:</label>
+                        <label for="birthCountry">Birth Country</label>
                         <select id="birthCountry" name="birthCountry" required>
                             <option value="">Select Birth Country</option>
                         </select>
                     </div>
-                    <button id="formButton" type="submit">Submit</button>
-                    <button type="button" id="cancel-person">Cancel</button>
+
+                    <div class="dialog-actions">
+                        <button id="formButton" class="btn-primary" type="submit">Submit</button>
+                        <button type="button" id="cancel-person" class="btn-secondary">Cancel</button>
+                    </div>
                 </dialog>
             </form>
-            <section id="people-search">
-                <hr>
-                <h3>Find a Person</h3>
-                <label for="search-people">Search by name, year, or country:</label>
-                <input
-                    type="search"
-                    id="search-people"
-                    placeholder="Enter a name, year, or country..."
-                >
-                <hr>
-                <button type="button" id="print-directory"><strong>Print Directory</strong></button>
-                <p id="people-count"></p>
-                <div id="people-directory"></div>
-            </section>
-                
-            <dialog id="submit-message">
-                <p id="message-text"></p>
-                <button type="button" id="close-message" aria-label="close-message">x</button>
-            </dialog>
         </section>
+
+        <section class="card" id="people-search" aria-labelledby="directory-heading">
+            <div class="card-heading-row">
+                <h2 class="card-title" id="directory-heading">Find a Person</h2>
+                <button type="button" id="print-directory" class="btn-secondary">Print Directory</button>
+            </div>
+
+            <label for="search-people">Search by name, year, or country</label>
+            <input type="search" id="search-people" placeholder="Enter a name, year, or country...">
+
+            <p id="people-count" class="meta-text"></p>
+            <div id="people-directory" class="person-grid"></div>
+        </section>
+
+        <dialog id="submit-message" class="notice-dialog">
+            <p id="message-text"></p>
+            <div class="dialog-actions">
+                <button type="button" id="close-message" class="btn-primary" aria-label="Close message">Close</button>
+            </div>
+        </dialog>
     </main>
+
+    <footer class="site-footer">
+        <p>2026 Heritage Explorer</p>
+    </footer>
 </body>
+
 </html>
-
-<!-- Sources -->
-
-<!--  
-
-Places API from FamilySearch
-https://developers.familysearch.org/main/docs/places
-
-https://www.w3schools.com/tags/tag_select.asp
-
-Printing: window: print() method:
-https://www.w3schools.com/jsref/met_win_print.asp
-https://developer.mozilla.org/en-US/docs/Web/API/Window/print
-
--->

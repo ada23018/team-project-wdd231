@@ -1,25 +1,36 @@
 /* Heritage Explorer global styles */
 
 :root {
-    --color-deep-walnut: #4c2e05;
-    --color-dusty-olive: #7a8450;
-    --color-dry-sage: #aebd93;
-    --color-celadon: #bee7b8;
-    --color-rosy-granite: #95969d;
+    /* Brand palette: green header and controls on a white page */
+    --green-950: #14532d;
+    --green-900: #1c6238;
+    --green-800: #2f6f4f;
+    --green-700: #396a1d;
+    --green-600: #628e28;
+    --green-500: #3f7d20;
+    --green-300: #86ab55;
+    --green-200: #b3cf90;
 
-    --bg-color: var(--color-celadon);
-    --surface-color: var(--color-dry-sage);
-    --surface-tint: var(--color-celadon);
-    --text-color: var(--color-deep-walnut);
-    --border-color: var(--color-dusty-olive);
-    --header-bg: var(--color-deep-walnut);
-    --header-text: var(--color-celadon);
+    --brand: var(--green-600);
+    --brand-dark: var(--green-700);
+    --ink: var(--green-900);
 
-    /* Chart palette */
-    --chart-1: #628e28;
-    --chart-2: #2F6F4F;
-    --chart-3: #8BAA5A;
-    --chart-4: #BFCC94;
+    --bg-color: #ffffff;
+    --surface-color: #ffffff;
+    --surface-tint: #f3f8ee;
+    --surface-tint-strong: #e6f0dc;
+    --border-color: #a2bea6;
+
+    --header-bg: var(--brand);
+    --header-text: #ffffff;
+
+    /* Chart palette: one green shade per country, dark to light */
+    --chart-1: #14532d;
+    --chart-2: #2e7d32;
+    --chart-3: #4f9d3a;
+    --chart-4: #7cb342;
+    --chart-5: #a5c96a;
+    --chart-6: #cfe3a8;
 
     --radius: 10px;
     --radius-sm: 6px;
@@ -31,12 +42,19 @@
     box-sizing: border-box;
 }
 
+html {
+    height: 100%;
+}
+
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 15px;
     line-height: 1.6;
-    color: var(--text-color);
+    color: var(--ink);
     background-color: var(--bg-color);
 }
 
@@ -45,21 +63,21 @@ h2,
 h3,
 h4 {
     line-height: 1.25;
-    color: var(--text-color);
+    color: var(--ink);
 }
 
 a {
-    color: var(--color-deep-walnut);
+    color: var(--green-800);
 }
 
 :focus-visible {
-    outline: 3px solid var(--color-deep-walnut);
+    outline: 3px solid var(--green-900);
     outline-offset: 2px;
 }
 
 .site-header :focus-visible,
 .site-footer :focus-visible {
-    outline-color: var(--color-celadon);
+    outline-color: #ffffff;
 }
 
 /* Skip link stays hidden until it receives keyboard focus */
@@ -68,8 +86,8 @@ a {
     left: -9999px;
     top: 0;
     z-index: 100;
-    background-color: var(--color-deep-walnut);
-    color: var(--color-celadon);
+    background-color: var(--green-900);
+    color: #ffffff;
     padding: 0.55rem 1rem;
     border-radius: 0 0 var(--radius-sm) 0;
 }
@@ -84,6 +102,7 @@ a {
     background-color: var(--header-bg);
     color: var(--header-text);
     padding: 0.85rem 1rem;
+    flex-shrink: 0;
 }
 
 .header-inner {
@@ -132,8 +151,7 @@ a {
 
 .nav-toggle:hover,
 .nav-toggle[aria-expanded="true"] {
-    background-color: var(--color-dusty-olive);
-    border-color: var(--color-dusty-olive);
+    background-color: rgba(255, 255, 255, 0.18);
 }
 
 .nav-toggle-icon {
@@ -184,12 +202,12 @@ a {
 }
 
 .main-nav a:hover {
-    background-color: var(--color-dusty-olive);
+    background-color: rgba(255, 255, 255, 0.18);
 }
 
 .main-nav a[aria-current="page"] {
-    background-color: var(--color-celadon);
-    color: var(--color-deep-walnut);
+    background-color: #ffffff;
+    color: var(--green-900);
 }
 
 @media (min-width: 700px) {
@@ -217,10 +235,11 @@ a {
     }
 }
 
-/* Page layout */
+/* Page layout: main grows so the footer always sits at the bottom */
 
 main {
     display: flex;
+    flex: 1 0 auto;
     flex-direction: column;
     gap: 1.25rem;
     width: 100%;
@@ -260,11 +279,14 @@ main {
 }
 
 .site-footer {
-    background-color: var(--color-deep-walnut);
-    color: var(--color-celadon);
-    text-align: center;
+    flex-shrink: 0;
+    width: 100%;
+    margin-top: auto;
     padding: 1rem;
+    text-align: center;
     font-size: 0.85rem;
+    color: var(--header-text);
+    background-color: var(--header-bg);
 }
 
 .site-footer p {
@@ -279,8 +301,8 @@ main {
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
-    padding: 0.6rem 1.2rem;
-    border: 1px solid var(--color-deep-walnut);
+    padding: 0.55rem 1.1rem;
+    border: 1px solid var(--brand);
     border-radius: var(--radius-sm);
     font: inherit;
     font-weight: 600;
@@ -290,24 +312,27 @@ main {
 }
 
 .btn-primary {
-    background-color: var(--color-deep-walnut);
-    color: var(--color-celadon);
+    background-color: var(--brand);
+    color: #ffffff;
 }
 
 .btn-primary:hover {
-    background-color: var(--color-dusty-olive);
-    border-color: var(--color-dusty-olive);
-    color: var(--color-celadon);
+    background-color: var(--brand-dark);
+    border-color: var(--brand-dark);
+    color: #ffffff;
 }
 
+/* Secondary buttons match the Print Directory button (also used for print) */
 .btn-secondary {
-    background-color: var(--color-celadon);
-    color: var(--color-deep-walnut);
+    background-color: var(--surface-tint);
+    color: var(--green-900);
     border-color: var(--border-color);
 }
 
 .btn-secondary:hover {
-    background-color: var(--color-dry-sage);
+    background-color: var(--surface-tint-strong);
+    border-color: var(--brand);
+    color: var(--green-900);
 }
 
 /* Forms */
@@ -336,8 +361,8 @@ select {
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
     font: inherit;
-    color: var(--text-color);
-    background-color: var(--surface-tint);
+    color: var(--ink);
+    background-color: #ffffff;
 }
 
 input[type="text"]:focus,
@@ -345,12 +370,12 @@ input[type="date"]:focus,
 input[type="number"]:focus,
 input[type="search"]:focus,
 select:focus {
-    outline: 3px solid var(--color-deep-walnut);
+    outline: 2px solid var(--green-900);
     outline-offset: 1px;
 }
 
 input[type="radio"] {
-    accent-color: var(--color-deep-walnut);
+    accent-color: var(--brand);
 }
 
 fieldset {
@@ -388,6 +413,10 @@ form>button {
     margin-top: 1rem;
 }
 
+.form-section {
+    margin-top: 0.75rem;
+}
+
 .dialog-actions {
     display: flex;
     flex-wrap: wrap;
@@ -409,7 +438,7 @@ form>button {
 table {
     width: 100%;
     border-collapse: collapse;
-    background-color: var(--surface-tint);
+    background-color: #ffffff;
 }
 
 th,
@@ -423,15 +452,15 @@ td {
 
 th {
     font-weight: 700;
-    color: var(--color-celadon);
-    background-color: var(--color-deep-walnut);
+    color: #ffffff;
+    background-color: var(--green-900);
 }
 
 /* Dashboard stats */
 
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
     gap: 0.9rem;
 }
 
@@ -454,25 +483,148 @@ th {
     font-weight: 600;
 }
 
-@media (min-width: 700px) {
+@media (min-width: 520px) {
     .stats-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
-/* Pedigree preview */
+/* Dashboard pedigree preview */
 
-.tree-preview {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+.preview-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: stretch;
 }
 
-.tree-level {
+.preview-latest {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-self: start;
+    gap: 0.5rem;
+    padding: 0.9rem;
+    background-color: var(--surface-tint);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+}
+
+.preview-latest .meta-text {
+    margin: 0;
+    font-weight: 700;
+}
+
+.preview-latest .tree-person {
+    text-align: left;
+    width: 100%;
+}
+
+.preview-latest .spouse-line {
+    margin: 0;
+    font-size: 0.82rem;
+}
+
+.preview-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.preview-chart>.meta-text {
+    margin: 0;
+    font-weight: 600;
+}
+
+.mini-pedigree {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.mini-col {
+    display: flex;
+    flex-direction: column;
     justify-content: center;
     gap: 0.6rem;
+    min-width: 0;
+}
+
+.mini-heading {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.mini-person {
+    display: block;
+    padding: 0.5rem 0.6rem;
+    color: inherit;
+    text-decoration: none;
+    background-color: var(--surface-tint);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--brand);
+    border-radius: var(--radius-sm);
+}
+
+a.mini-person:hover {
+    background-color: var(--surface-tint-strong);
+    border-color: var(--brand);
+}
+
+.mini-person .person-name {
+    font-size: 0.9rem;
+}
+
+.mini-person .person-meta {
+    color: var(--green-800);
+}
+
+.mini-person .mini-role {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.mini-person.is-missing {
+    font-style: italic;
+    color: var(--green-800);
+    background-color: #ffffff;
+    border-style: dashed;
+}
+
+.mini-person.is-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.1rem;
+    font-style: italic;
+    color: var(--green-800);
+    background-color: #ffffff;
+    border: 1px dashed var(--border-color);
+}
+
+@media (max-width: 900px) {
+    .preview-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-latest {
+        height: auto;
+    }
+}
+
+@media (max-width: 700px) {
+    .mini-pedigree {
+        grid-template-columns: 1fr;
+    }
+
+    .mini-col {
+        gap: 0.5rem;
+    }
 }
 
 .tree-person {
@@ -486,9 +638,13 @@ th {
 }
 
 .tree-person.current {
-    color: var(--color-celadon);
-    background-color: var(--color-deep-walnut);
-    border-color: var(--color-deep-walnut);
+    color: #ffffff;
+    background-color: var(--brand);
+    border-color: var(--brand);
+}
+
+.tree-person.current .person-meta {
+    color: #eaf3dd;
 }
 
 .person-name {
@@ -534,11 +690,11 @@ th {
     width: 200px;
     height: 200px;
     border-radius: 50%;
-    background: var(--color-rosy-granite);
+    background: var(--green-200);
 }
 
 .donut-chart.is-empty {
-    background: var(--color-rosy-granite);
+    background: var(--surface-tint-strong);
 }
 
 .donut-center {
@@ -554,7 +710,8 @@ th {
     border-radius: 50%;
     font-size: 0.85rem;
     font-weight: 600;
-    background-color: #fff;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
 }
 
 .legend {
@@ -584,7 +741,7 @@ th {
     width: 16px;
     height: 16px;
     border-radius: 3px;
-    border: 1px solid rgba(76, 46, 5, 0.25);
+    border: 1px solid rgba(28, 98, 56, 0.35);
 }
 
 .legend-empty {
@@ -614,7 +771,8 @@ th {
 
 .person-card:hover,
 .person-card:focus-within {
-    border-color: var(--color-deep-walnut);
+    border-color: var(--brand);
+    background-color: var(--surface-tint-strong);
 }
 
 .person-card a {
@@ -673,38 +831,197 @@ th {
     }
 }
 
-/* Pedigree page record card */
+/* Pedigree page */
 
-#top-chart-info p {
-    margin: 0.15rem 0;
+.pedigree-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    margin-bottom: 1rem;
 }
 
-.person-box {
-    margin-top: 1rem;
-    padding: 1rem;
+.pedigree-toolbar h2 {
+    margin: 0;
+}
+
+#top-chart-info p {
+    margin: 0.1rem 0;
+    font-size: 0.85rem;
+}
+
+.pedigree-search {
+    margin-bottom: 1.25rem;
+}
+
+.pedigree-search label {
+    margin-top: 0;
+}
+
+.search-results {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+}
+
+.search-result {
+    width: 100%;
+    padding: 0.5rem 0.7rem;
+    font: inherit;
+    text-align: left;
+    color: inherit;
     background-color: var(--surface-tint);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
+    cursor: pointer;
 }
 
-.person-box h3 {
-    margin: 0 0 0.5rem;
+.search-result:hover,
+.search-result:focus-visible {
+    background-color: var(--surface-tint-strong);
+    border-color: var(--brand);
 }
 
-.person-box p {
-    margin: 0.25rem 0;
+.chart-scroll {
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
 }
 
-@media (min-width: 700px) {
-    .person-box {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.25rem 1.5rem;
-    }
+.pedigree-chart {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr 1fr 1.15fr;
+    grid-template-rows: repeat(8, minmax(64px, auto));
+    gap: 0.5rem;
+    min-width: 780px;
+}
 
-    .person-box h3 {
-        grid-column: 1 / -1;
-    }
+.pedigree-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.45rem 0.55rem;
+    background-color: var(--surface-tint);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--brand);
+    border-radius: var(--radius-sm);
+}
+
+.pedigree-box.is-missing {
+    font-style: italic;
+    color: var(--green-800);
+    background-color: #ffffff;
+    border-style: dashed;
+    border-left-style: dashed;
+}
+
+.pedigree-number {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.pedigree-role {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.pedigree-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.pedigree-meta {
+    font-size: 0.72rem;
+}
+
+.pedigree-chart-empty {
+    margin: 0;
+    padding: 1rem;
+    font-style: italic;
+    background-color: var(--surface-tint);
+    border: 1px dashed var(--border-color);
+    border-radius: var(--radius-sm);
+}
+
+/* Chart column/row placement (positions follow pedigree numbering) */
+
+.pos-1 {
+    grid-column: 1;
+    grid-row: 1 / span 8;
+}
+
+.pos-2 {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+}
+
+.pos-3 {
+    grid-column: 2;
+    grid-row: 5 / span 4;
+}
+
+.pos-4 {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+}
+
+.pos-5 {
+    grid-column: 3;
+    grid-row: 3 / span 2;
+}
+
+.pos-6 {
+    grid-column: 3;
+    grid-row: 5 / span 2;
+}
+
+.pos-7 {
+    grid-column: 3;
+    grid-row: 7 / span 2;
+}
+
+.pos-8 {
+    grid-column: 4;
+    grid-row: 1;
+}
+
+.pos-9 {
+    grid-column: 4;
+    grid-row: 2;
+}
+
+.pos-10 {
+    grid-column: 4;
+    grid-row: 3;
+}
+
+.pos-11 {
+    grid-column: 4;
+    grid-row: 4;
+}
+
+.pos-12 {
+    grid-column: 4;
+    grid-row: 5;
+}
+
+.pos-13 {
+    grid-column: 4;
+    grid-row: 6;
+}
+
+.pos-14 {
+    grid-column: 4;
+    grid-row: 7;
+}
+
+.pos-15 {
+    grid-column: 4;
+    grid-row: 8;
 }
 
 /* Heritage country cards */
@@ -747,7 +1064,6 @@ th {
     grid-column: 1 / -1;
 }
 
-
 /* People born in a country */
 
 .modal-list {
@@ -781,18 +1097,19 @@ dialog {
     max-height: 90vh;
     overflow: auto;
     padding: 1.5rem;
-    color: var(--text-color);
+    color: var(--ink);
     background-color: var(--surface-color);
     border: 1px solid var(--border-color);
     border-radius: var(--radius);
 }
 
 dialog::backdrop {
-    background-color: rgba(76, 46, 5, 0.55);
+    background-color: rgba(20, 83, 45, 0.55);
 }
 
 dialog h3 {
     margin: 0 0 0.75rem;
+    padding-right: 2rem;
 }
 
 .dialog-close {
@@ -803,7 +1120,7 @@ dialog h3 {
     font: inherit;
     font-size: 1.1rem;
     line-height: 1;
-    color: var(--text-color);
+    color: var(--ink);
     background-color: var(--surface-tint);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
@@ -811,7 +1128,13 @@ dialog h3 {
 }
 
 .dialog-close:hover {
-    background-color: var(--color-dry-sage);
+    background-color: var(--surface-tint-strong);
+    border-color: var(--brand);
+}
+
+dialog.notice-dialog {
+    width: min(420px, 92vw);
+    text-align: center;
 }
 
 /* Success overlay on the person details page */
@@ -823,7 +1146,7 @@ dialog h3 {
     align-items: center;
     justify-content: center;
     padding: 1rem;
-    background-color: rgba(76, 46, 5, 0.55);
+    background-color: rgba(20, 83, 45, 0.55);
 }
 
 .submit-message.show {
@@ -853,16 +1176,16 @@ dialog h3 {
     position: absolute;
     top: 0.4rem;
     right: 0.5rem;
-    padding: 0;
+    padding: 0 0.35rem;
     font-size: 1.4rem;
     line-height: 1;
-    color: var(--text-color);
+    color: var(--ink);
     background: none;
     border: none;
     cursor: pointer;
 }
 
-/* Family group record page */
+/* Family group record page (screen styles; print lives in styles/family-group.css) */
 
 .record-toolbar {
     display: flex;
@@ -904,21 +1227,20 @@ dialog h3 {
 }
 
 .record-card td {
-    background-color: var(--surface-tint);
+    background-color: #ffffff;
 }
 
 .record-card thead td {
-    background-color: var(--color-celadon);
+    background-color: var(--surface-tint-strong);
     font-weight: 600;
 }
 
 .record-card thead th {
-    color: var(--color-celadon);
-    background-color: var(--color-deep-walnut);
+    color: #ffffff;
+    background-color: var(--green-900);
 }
 
-.record-card tbody tr:nth-child(even),
-.record-card tbody tr:hover {
+.record-card tbody tr:nth-child(even) {
     background-color: transparent;
 }
 

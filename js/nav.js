@@ -1,5 +1,4 @@
 // Mobile navigation: turns the main nav into a dropdown panel at phone widths.
-// The CSS handles the layout change; this module only tracks the open state.
 
 export function initNav() {
     const toggle = document.querySelector("#nav-toggle");

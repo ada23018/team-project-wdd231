@@ -1,11 +1,8 @@
 // Heritage calculations shared by the home dashboard and the heritage page.
-// Everything here is derived from the people stored in the app, so there is a
-// single source of truth and no hard-coded country percentages.
 
 import { getCountryName } from "./data.js";
 
-// Returns { entries: [{ country, count, percentage }], total } where total is
-// the number of people with a recognized birth country.
+// Returns { entries: [{ country, count, percentage }], total } where total is the number of people with a recognized birth country.
 export function buildHeritageBreakdown(people) {
     const counts = new Map();
 
@@ -40,8 +37,6 @@ export function buildHeritageBreakdown(people) {
         return b.count - a.count || a.country.localeCompare(b.country);
     });
 
-    // Rounded percentages can add up to 99 or 101; put the difference on the
-    // largest share so the chart always closes at 100%.
     if (entries.length > 0) {
         const roundedTotal = entries.reduce(function (sum, entry) {
             return sum + entry.percentage;

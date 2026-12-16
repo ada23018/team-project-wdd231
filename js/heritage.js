@@ -1,5 +1,4 @@
-// Heritage page: country cards and the country details dialog, all built from
-// the people stored by the app.
+// Heritage page: country cards and the country details dialog.
 
 import { buildHeritageBreakdown, getPeopleByCountry } from "./heritage-data.js";
 import { loadPeople, sortPeople } from "./storage.js";
@@ -89,9 +88,20 @@ export function initHeritage() {
     }
 
     if (modal) {
-        // Close when the backdrop (the dialog element itself) is clicked.
+        // Close when the backdrop is clicked.
         modal.addEventListener("click", function (event) {
-            if (event.target === modal) {
+            if (event.target !== modal) {
+                return;
+            }
+
+            const rect = modal.getBoundingClientRect();
+            const inside =
+                event.clientX >= rect.left &&
+                event.clientX <= rect.right &&
+                event.clientY >= rect.top &&
+                event.clientY <= rect.bottom;
+
+            if (!inside) {
                 modal.close();
             }
         });

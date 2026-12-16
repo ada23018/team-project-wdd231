@@ -1,13 +1,12 @@
 // Home page dashboard: statistics, heritage chart, and pedigree preview.
-// All values come from the people stored by the app.
 
 import { getCountryName } from "./data.js";
 import { buildHeritageBreakdown } from "./heritage-data.js";
+import { formatBirthDate, fullName } from "./format.js";
 import { loadPeople } from "./storage.js";
 
-// Chart colors are intentionally kept from the previous dashboard design.
-// They are separate from the site palette on purpose.
-const DONUT_COLORS = ["#628e28", "#2F6F4F", "#8BAA5A", "#BFCC94"];
+// One green shade per country, darkest first.
+const DONUT_COLORS = ["#14532d", "#2e7d32", "#4f9d3a", "#7cb342", "#a5c96a", "#cfe3a8"];
 
 const GENERATION_LENGTH = 30;
 
@@ -22,9 +21,6 @@ export function initDashboard() {
 
     peopleCount.textContent = people.length;
     document.querySelector("#totalGenerations").textContent = estimateGenerations(people);
-    // The Record page keeps a single family group record, so the group count
-    // depends on whether that record has people to draw from.
-    document.querySelector("#totalGroups").textContent = people.length > 0 ? 1 : 0;
     document.querySelector("#totalCountries").textContent = countCountries(people);
 
     renderHeritageChart(people);
@@ -47,8 +43,7 @@ function countCountries(people) {
     return countries.size;
 }
 
-// People records are a flat list, so generations are estimated by grouping the
-// recorded birth years into 30-year bands starting at the earliest year.
+// People records are a flat list, so generations are estimated by grouping the recorded birth years into 30 year bands starting at the earliest year.
 function estimateGenerations(people) {
     const years = people
         .map(function (person) {
@@ -134,8 +129,7 @@ function renderHeritageChart(people) {
     );
 }
 
-// Shows the most recently added person and any recorded spouse, using the real
-// people stored in the app.
+// Most recently added person on the left, and 3 generation pedigree from the stored father/mother links on the right.
 function renderPedigreePreview(people) {
     const container = document.querySelector("#pedigreePreview");
 
@@ -160,62 +154,170 @@ function renderPedigreePreview(people) {
     }
 
     const root = people[people.length - 1];
-    const spouses = (root.spouseIds || [])
-        .map(function (id) {
-            return people.find(function (person) {
-                return person.id === id;
-            });
+    // Prefer a person with recorded parents so the preview shows ancestors.
+    const withAncestors = people.filter(function (person) {
+        return person.fatherId || person.motherId;
+    });
+    const chartRoot = withAncestors.length > 0 ? withAncestors[withAncestors.length - 1] : root;
+    const byId = new Map(
+        people.map(function (person) {
+            return [person.id, person];
         })
-        .filter(Boolean);
+    );
+    const lookup = function (id) {
+        return id ? byId.get(id) : undefined;
+    };
+
+    const layout = document.createElement("div");
+    layout.className = "preview-layout";
+
+    layout.append(createLatestPanel(root, lookup), createMiniPedigree(chartRoot, lookup));
+    container.appendChild(layout);
+}
+
+function createLatestPanel(person, lookup) {
+    const panel = document.createElement("div");
+    panel.className = "preview-latest";
 
     const caption = document.createElement("p");
     caption.className = "meta-text";
-    caption.textContent = "Most recently added person";
-    container.appendChild(caption);
+    caption.textContent = "Most recently added";
+    panel.appendChild(caption);
 
-    container.appendChild(createTreeLevel([root], true));
+    const card = document.createElement("div");
+    card.className = "tree-person current";
 
-    if (spouses.length > 0) {
-        container.appendChild(createTreeLevel(spouses, false));
+    const name = document.createElement("span");
+    name.className = "person-name";
+    name.textContent = fullName(person);
+
+    const meta = document.createElement("span");
+    meta.className = "person-meta";
+    meta.textContent = describePerson(person);
+
+    card.append(name, meta);
+    panel.appendChild(card);
+
+    const spouses = (person.spouseIds || [])
+        .map(function (id) {
+            return lookup(id);
+        })
+        .filter(Boolean);
+
+    if (spouses.length === 0) {
+        const line = document.createElement("p");
+        line.className = "spouse-line meta-text";
+        line.textContent = "No spouse recorded";
+        panel.appendChild(line);
+    } else {
+        spouses.forEach(function (spouse) {
+            const line = document.createElement("p");
+            line.className = "spouse-line meta-text";
+            line.textContent = `Spouse: ${fullName(spouse)}`;
+            panel.appendChild(line);
+        });
     }
+
+    return panel;
 }
 
-function createTreeLevel(people, isRoot) {
-    const level = document.createElement("div");
-    level.className = "tree-level";
+function createMiniPedigree(root, lookup) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "preview-chart";
 
-    people.forEach(function (person) {
-        const node = document.createElement("div");
-        node.className = isRoot ? "tree-person current" : "tree-person";
+    const caption = document.createElement("p");
+    caption.className = "meta-text";
+    caption.textContent = `Ancestors of ${fullName(root)}`;
+    wrapper.appendChild(caption);
+
+    const chart = document.createElement("div");
+    chart.className = "mini-pedigree";
+
+    const father = lookup(root.fatherId);
+    const mother = lookup(root.motherId);
+
+    const personColumn = createMiniColumn("Person");
+    personColumn.appendChild(createMiniPerson(root, "Selected person"));
+
+    const parentColumn = createMiniColumn("Parents");
+    parentColumn.append(
+        createMiniPerson(father, "Father"),
+        createMiniPerson(mother, "Mother")
+    );
+
+    const grandparentColumn = createMiniColumn("Grandparents");
+    grandparentColumn.append(
+        createMiniPerson(father ? lookup(father.fatherId) : undefined, "Paternal grandfather"),
+        createMiniPerson(father ? lookup(father.motherId) : undefined, "Paternal grandmother"),
+        createMiniPerson(mother ? lookup(mother.fatherId) : undefined, "Maternal grandfather"),
+        createMiniPerson(mother ? lookup(mother.motherId) : undefined, "Maternal grandmother")
+    );
+
+    chart.append(personColumn, parentColumn, grandparentColumn);
+    wrapper.appendChild(chart);
+
+    return wrapper;
+}
+
+function createMiniColumn(headingText) {
+    const column = document.createElement("div");
+    column.className = "mini-col";
+
+    const heading = document.createElement("p");
+    heading.className = "mini-heading";
+    heading.textContent = headingText;
+
+    column.appendChild(heading);
+
+    return column;
+}
+
+function createMiniPerson(person, role) {
+    if (!person) {
+        const missing = document.createElement("div");
+        missing.className = "mini-person is-missing";
+
+        const roleLabel = document.createElement("span");
+        roleLabel.className = "person-meta mini-role";
+        roleLabel.textContent = role;
 
         const name = document.createElement("span");
         name.className = "person-name";
-        name.textContent = `${person.firstName} ${person.lastName}`;
+        name.textContent = "Not recorded";
 
-        const meta = document.createElement("span");
-        meta.className = "person-meta";
-        meta.textContent = isRoot ? describePerson(person) : describeSpouse(person);
+        missing.append(roleLabel, name);
+        return missing;
+    }
 
-        node.append(name, meta);
-        level.appendChild(node);
-    });
+    const link = document.createElement("a");
+    link.className = "mini-person";
+    link.href = `person-details.html?id=${encodeURIComponent(person.id)}`;
 
-    return level;
-}
+    const roleLabel = document.createElement("span");
+    roleLabel.className = "person-meta mini-role";
+    roleLabel.textContent = role;
 
-function describeSpouse(person) {
-    const details = describePerson(person);
+    const name = document.createElement("span");
+    name.className = "person-name";
+    name.textContent = fullName(person);
 
-    return details === "No details recorded" ? "Spouse" : `Spouse · ${details}`;
+    const meta = document.createElement("span");
+    meta.className = "person-meta";
+    meta.textContent = describePerson(person);
+
+    link.append(roleLabel, name, meta);
+    return link;
 }
 
 function describePerson(person) {
     const parts = [];
-    const country = getCountryName(person.birthCountry);
+    const birthDate = formatBirthDate(person);
 
-    if (person.birthYear) {
-        parts.push(`b. ${person.birthYear}`);
+    if (birthDate !== "Unknown") {
+        parts.push(`b. ${birthDate}`);
     }
+
+    const country = getCountryName(person.birthCountry);
 
     if (country !== "Unknown") {
         parts.push(country);

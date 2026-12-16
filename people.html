@@ -58,8 +58,9 @@
 
                 <div id="person-display"></div>
 
-                <dialog id="person-modal">
-                    <h3>Add a Person</h3>
+                <dialog id="person-modal" aria-labelledby="person-modal-title">
+                    <button type="button" id="cancel-person" class="dialog-close" aria-label="Close">✕</button>
+                    <h3 id="person-modal-title">Add a Person</h3>
                     <div id="person-fields">
                         <label for="firstName">First Name</label>
                         <input type="text" id="firstName" name="firstName" required autocomplete="given-name">
@@ -114,8 +115,7 @@
                     </div>
 
                     <div class="dialog-actions">
-                        <button id="formButton" class="btn-primary" type="submit">Submit</button>
-                        <button type="button" id="cancel-person" class="btn-secondary">Cancel</button>
+                        <button id="formButton" class="btn-primary" type="submit">Add Person</button>
                     </div>
                 </dialog>
             </form>

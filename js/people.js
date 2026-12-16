@@ -1,5 +1,4 @@
-// People page: add a person, load an existing person, search, and the
-// printable directory.
+// People page: add a person, load an existing person, search, and the printable directory.
 
 import { getBirthCountries, getCountryName } from "./data.js";
 import { generateId, getPersonById, loadPeople, savePeople, sortPeople } from "./storage.js";
@@ -46,12 +45,41 @@ export function initPeople() {
         }
     });
 
-    if (cancelPerson) {
-        cancelPerson.addEventListener("click", function () {
+    function closePersonDialog() {
+        if (personModal.open) {
             personModal.close();
-            relativeChoice.value = "";
-        });
+        }
+
+        relativeChoice.value = "";
+        existingPeople.hidden = true;
     }
+
+    if (cancelPerson) {
+        cancelPerson.addEventListener("click", closePersonDialog);
+    }
+
+    personModal.addEventListener("click", function (event) {
+        if (event.target !== personModal) {
+            return;
+        }
+
+        const rect = personModal.getBoundingClientRect();
+        const inside =
+            event.clientX >= rect.left &&
+            event.clientX <= rect.right &&
+            event.clientY >= rect.top &&
+            event.clientY <= rect.bottom;
+
+        if (!inside) {
+            closePersonDialog();
+        }
+    });
+
+    // Escape closes the native dialog.
+    personModal.addEventListener("cancel", function () {
+        relativeChoice.value = "";
+        existingPeople.hidden = true;
+    });
 
     personList.addEventListener("change", function () {
         const selectedPerson = getPersonById(personList.value, loadPeople());
@@ -100,9 +128,7 @@ export function initPeople() {
         }
 
         form.reset();
-        personModal.close();
-        relativeChoice.value = "";
-        existingPeople.hidden = true;
+        closePersonDialog();
         personDisplay.textContent = "";
 
         refreshDirectory();

@@ -1,14 +1,8 @@
 // Record page: fills the family group form from the people in local storage
 // and prints it. Print styling lives in styles/family-group.css.
 
-import { getCountryName } from "./data.js";
+import { formatBirthDate, formatDate, formatPlace, fullName } from "./format.js";
 import { loadPeople, sortPeople } from "./storage.js";
-
-const DATE_OPTIONS = {
-    day: "numeric",
-    month: "long",
-    year: "numeric"
-};
 
 const PERSON_FIELDS = [
     "name",
@@ -59,6 +53,23 @@ export function initFamilyGroup() {
 
     if (!printButton) {
         return;
+    }
+
+    // There is a single family group record per tree, so the printed header always shows record 1 on page 1 of 1?
+    const recordNumber = document.querySelector("#record-number");
+    const pageNumber = document.querySelector("#page-number");
+    const totalPages = document.querySelector("#total-pages");
+
+    if (recordNumber) {
+        recordNumber.textContent = "1";
+    }
+
+    if (pageNumber) {
+        pageNumber.textContent = "1";
+    }
+
+    if (totalPages) {
+        totalPages.textContent = "1";
     }
 
     const people = loadPeople().slice().sort(sortPeople);
@@ -202,10 +213,6 @@ function getSpouseName(person) {
     return spouse ? fullName(spouse) : "";
 }
 
-function fullName(person) {
-    return `${person.firstName} ${person.lastName}`;
-}
-
 // Accepts either a bare id ("husband-name") or a selector ("#husband-name").
 function setText(target, value) {
     const selector = target.startsWith("#") ? target : `#${target}`;
@@ -214,42 +221,4 @@ function setText(target, value) {
     if (element) {
         element.textContent = value;
     }
-}
-
-function formatBirthDate(person) {
-    if (!person.birthMonth || !person.birthDay || !person.birthYear) {
-        return "Unknown";
-    }
-
-    const date = new Date(Number(person.birthYear), Number(person.birthMonth) - 1, Number(person.birthDay));
-
-    if (Number.isNaN(date.getTime())) {
-        return "Unknown";
-    }
-
-    return date.toLocaleDateString("en-GB", DATE_OPTIONS);
-}
-
-function formatDate(value) {
-    if (!value) {
-        return "Unknown";
-    }
-
-    const date = new Date(`${value}T00:00:00`);
-
-    if (Number.isNaN(date.getTime())) {
-        return "Unknown";
-    }
-
-    return date.toLocaleDateString("en-GB", DATE_OPTIONS);
-}
-
-function formatPlace(city, state, countryValue) {
-    const countryName = getCountryName(countryValue);
-
-    const parts = [city, state, countryName].filter(function (part) {
-        return part && part !== "Unknown";
-    });
-
-    return parts.length > 0 ? parts.join(", ") : "Unknown";
 }

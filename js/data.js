@@ -1,5 +1,3 @@
-// Shared data access for the JSON files that ship with the app.
-
 let birthCountries = [];
 
 export async function loadBirthCountries() {
@@ -16,8 +14,6 @@ export function getBirthCountries() {
     return birthCountries;
 }
 
-// People store the country "value" (a lowercase slug). Match either the slug
-// or the display name so older saved records keep working.
 export function getCountryName(countryValue) {
     if (!countryValue) {
         return "Unknown";

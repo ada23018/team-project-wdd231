@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pedigree: Heritage Explorer</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles/pedigree.css">
     <script type="module" src="js/main.js"></script>
 </head>
 
@@ -38,17 +39,28 @@
     </header>
 
     <main id="main-content">
-        <section class="card pedigree-chart" aria-label="Pedigree Chart">
-            <div id="top-chart-info">
-                <h2 class="card-title">Pedigree Chart</h2>
-                <p id="todaysDate" class="meta-text"></p>
-                <p class="meta-text">Pedigree chart no. _____</p>
-                <p class="meta-text">No 1 on this chart also found on:</p>
-                <p class="meta-text">Chart _____</p>
-                <p class="meta-text">Position _____</p>
+        <section class="card" aria-labelledby="pedigree-heading">
+            <div class="pedigree-toolbar">
+                <div>
+                    <h2 class="card-title" id="pedigree-heading">Pedigree Chart</h2>
+                    <div id="top-chart-info">
+                        <p id="todaysDate"></p>
+                        <p>No. 1 on this chart is also found on: Chart ____ / Position ____</p>
+                    </div>
+                </div>
+                <button type="button" id="print-chart" class="btn-secondary">Print Chart</button>
             </div>
 
-            <div id="person-container"></div>
+            <div class="pedigree-search">
+                <label for="person-search">Search by name, year, or country</label>
+                <input type="search" id="person-search" placeholder="Enter a name, year, or country...">
+                <div id="search-results" class="search-results"></div>
+                <p id="pedigree-status" class="meta-text" role="status"></p>
+            </div>
+
+            <div class="chart-scroll">
+                <div id="pedigreeChart" class="pedigree-chart" aria-label="Pedigree chart"></div>
+            </div>
         </section>
     </main>
 

@@ -1,8 +1,8 @@
-// Person details page: show one person (?id=...) and edit all of their
-// recorded details, including spouse links.
+// Person details page: show one person (?id=...) and edit all of their recorded details, including spouse and parent links.
 
-import { getBirthCountries, getCountryName } from "./data.js";
-import { loadPeople, savePeople } from "./storage.js";
+import { getBirthCountries } from "./data.js";
+import { formatBirthDate, formatDate, formatPlace, fullName, titleCase } from "./format.js";
+import { getPersonById, loadPeople, savePeople, sortPeople } from "./storage.js";
 
 const COUNTRY_SELECTS = [
     "#birthCountry",
@@ -34,7 +34,10 @@ export function initPersonDetails() {
         return;
     }
 
-    populateSpouseSelect();
+    populateRelationshipSelect("#spouse", "spouseIds");
+    populateRelationshipSelect("#father", "fatherId");
+    populateRelationshipSelect("#mother", "motherId");
+
     fillForm(selectedPerson);
     renderPerson(selectedPerson);
 
@@ -76,6 +79,9 @@ export function initPersonDetails() {
         selectedPerson.marriageCity = document.querySelector("#marriageCity").value;
         selectedPerson.marriageState = document.querySelector("#marriageState").value;
         selectedPerson.marriageCountry = document.querySelector("#marriageCountry").value;
+
+        selectedPerson.fatherId = document.querySelector("#father").value;
+        selectedPerson.motherId = document.querySelector("#mother").value;
 
         selectedPerson.deathDate = document.querySelector("#deathDate").value;
         selectedPerson.deathCity = document.querySelector("#deathCity").value;
@@ -149,24 +155,34 @@ export function initPersonDetails() {
         });
     }
 
-    function populateSpouseSelect() {
-        const spouse = document.querySelector("#spouse");
+    // Fills a select with everyone else in the tree and pre-selects the saved link. spouseIds is an array; fatherId/motherId are single values.
+    function populateRelationshipSelect(selector, field) {
+        const select = document.querySelector(selector);
 
-        if (!spouse) {
+        if (!select) {
             return;
         }
 
-        people.forEach(function (person) {
-            if (person.id !== selectedPerson.id) {
-                const option = document.createElement("option");
-                option.value = person.id;
-                option.textContent = `${person.firstName} ${person.lastName}`;
-                spouse.appendChild(option);
-            }
-        });
+        people
+            .slice()
+            .sort(sortPeople)
+            .forEach(function (person) {
+                if (person.id !== selectedPerson.id) {
+                    const option = document.createElement("option");
+                    option.value = person.id;
+                    option.textContent = fullName(person);
+                    select.appendChild(option);
+                }
+            });
 
-        if (selectedPerson.spouseIds && selectedPerson.spouseIds.length > 0) {
-            spouse.value = selectedPerson.spouseIds[0];
+        const stored = selectedPerson[field];
+
+        if (Array.isArray(stored)) {
+            if (stored.length > 0) {
+                select.value = stored[0];
+            }
+        } else if (stored) {
+            select.value = stored;
         }
     }
 }
@@ -213,7 +229,7 @@ function fillForm(person) {
     setCountryValue(document.querySelector("#burialCountry"), person.burialCountry);
 }
 
-// Sets a country select from either the stored value (slug) or the display name.
+// Sets a country select from either the stored value or the display name.
 function setCountryValue(select, value) {
     if (!select || !value) {
         return;
@@ -242,9 +258,7 @@ function updateSpouseLinks(person, people) {
         oldSpouseId = person.spouseIds[0];
     }
 
-    const oldSpouse = people.find(function (candidate) {
-        return candidate.id === oldSpouseId;
-    });
+    const oldSpouse = getPersonById(oldSpouseId, people);
 
     if (oldSpouse) {
         oldSpouse.spouseIds = [];
@@ -256,9 +270,7 @@ function updateSpouseLinks(person, people) {
         person.spouseIds = [];
     }
 
-    const spousePerson = people.find(function (candidate) {
-        return candidate.id === spouseId;
-    });
+    const spousePerson = getPersonById(spouseId, people);
 
     if (spousePerson) {
         if (!spousePerson.spouseIds) {
@@ -273,13 +285,13 @@ function updateSpouseLinks(person, people) {
 
 function renderPerson(person) {
     const personInformation = document.querySelector("#person-information");
+    const people = loadPeople();
+
     personInformation.innerHTML = "";
 
     const heading = document.createElement("h3");
-    heading.textContent = `${person.firstName} ${person.lastName}`;
+    heading.textContent = fullName(person);
     personInformation.appendChild(heading);
-
-    const spouseName = getSpouseName(person);
 
     const rows = [
         ["Gender", titleCase(person.gender)],
@@ -288,9 +300,11 @@ function renderPerson(person) {
         ["Birth Place", formatPlace(person.birthCity, person.birthState, person.birthCountry)],
         ["Christening Date", formatDate(person.christeningDate)],
         ["Christening Place", formatPlace(person.christeningCity, person.christeningState, person.christeningCountry)],
-        ["Spouse", spouseName],
+        ["Spouse", relatedName(person.spouseIds && person.spouseIds[0], people)],
         ["Marriage Date", formatDate(person.marriageDate)],
         ["Marriage Place", formatPlace(person.marriageCity, person.marriageState, person.marriageCountry)],
+        ["Father", relatedName(person.fatherId, people)],
+        ["Mother", relatedName(person.motherId, people)],
         ["Death Date", formatDate(person.deathDate)],
         ["Death Place", formatPlace(person.deathCity, person.deathState, person.deathCountry)],
         ["Burial Date", formatDate(person.burialDate)],
@@ -313,69 +327,12 @@ function renderPerson(person) {
     personInformation.appendChild(list);
 }
 
-function getSpouseName(person) {
-    if (!person.spouseIds || person.spouseIds.length === 0) {
+function relatedName(id, people) {
+    if (!id) {
         return "Unknown";
     }
 
-    const people = loadPeople();
-    const spouse = people.find(function (candidate) {
-        return candidate.id === person.spouseIds[0];
-    });
+    const person = getPersonById(id, people);
 
-    return spouse ? `${spouse.firstName} ${spouse.lastName}` : "Unknown";
-}
-
-function titleCase(text) {
-    if (!text) {
-        return "Unknown";
-    }
-
-    return String(text).charAt(0).toUpperCase() + String(text).slice(1);
-}
-
-function formatBirthDate(person) {
-    if (!person.birthMonth || !person.birthDay || !person.birthYear) {
-        return "Unknown";
-    }
-
-    const date = new Date(Number(person.birthYear), Number(person.birthMonth) - 1, Number(person.birthDay));
-
-    if (Number.isNaN(date.getTime())) {
-        return "Unknown";
-    }
-
-    return date.toLocaleDateString("en-GB", {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-    });
-}
-
-function formatDate(value) {
-    if (!value) {
-        return "Unknown";
-    }
-
-    const date = new Date(`${value}T00:00:00`);
-
-    if (Number.isNaN(date.getTime())) {
-        return "Unknown";
-    }
-
-    return date.toLocaleDateString("en-GB", {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-    });
-}
-
-function formatPlace(city, state, countryValue) {
-    const countryName = getCountryName(countryValue);
-
-    const parts = [city, state, countryName].filter(function (part) {
-        return part && part !== "Unknown";
-    });
-
-    return parts.length > 0 ? parts.join(", ") : "Unknown";
+    return person ? fullName(person) : "Unknown";
 }

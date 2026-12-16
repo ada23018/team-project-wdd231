@@ -1,0 +1,99 @@
+/* Pedigree chart print styles. The on-screen grid lives in styles.css. */
+
+@page {
+    size: letter landscape;
+    margin: 0.4in;
+}
+
+@media print {
+
+    html,
+    body {
+        height: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    .site-header,
+    .site-footer,
+    .skip-link,
+    .pedigree-search,
+    #print-chart {
+        display: none !important;
+    }
+
+    main {
+        display: block;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .card {
+        padding: 0;
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .pedigree-toolbar {
+        margin: 0 0 6px;
+    }
+
+    .pedigree-toolbar h2 {
+        font-size: 12pt;
+    }
+
+    #top-chart-info p {
+        font-size: 7pt;
+        margin: 0;
+    }
+
+    .chart-scroll {
+        overflow: visible !important;
+    }
+
+    .pedigree-chart {
+        min-width: 0;
+        width: 100%;
+        gap: 2mm;
+        grid-template-rows: repeat(8, minmax(30px, auto));
+    }
+
+    .pedigree-box {
+        padding: 2px 3px;
+        color: #000000 !important;
+        background: #ffffff !important;
+        border: 1px solid #000000 !important;
+        border-radius: 0 !important;
+    }
+
+    .pedigree-box.is-missing {
+        border-style: solid !important;
+    }
+
+    .pedigree-number {
+        font-size: 6pt;
+    }
+
+    .pedigree-role {
+        font-size: 5pt;
+    }
+
+    .pedigree-name {
+        font-size: 7pt;
+    }
+
+    .pedigree-meta {
+        font-size: 6pt;
+    }
+
+    * {
+        box-shadow: none !important;
+        text-shadow: none !important;
+        border-radius: 0 !important;
+    }
+}

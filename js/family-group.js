@@ -1,695 +1,224 @@
-let countries = [];
+// Record page: fills the family group form from the people in local storage
+// and prints it. Print styling lives in styles/family-group.css.
 
-async function loadCountries() {
-    const response = await fetch("data/birthCountries.json");
-    countries = await response.json();
-}
+import { formatBirthDate, formatDate, formatPlace, fullName } from "./format.js";
+import { loadPeople, sortPeople } from "./storage.js";
 
-function getCountryName(countryValue) {
-    const country = countries.find(function(country) {
-        return country.value === countryValue;
+const PERSON_FIELDS = [
+    "name",
+    "birth-date",
+    "birth-country",
+    "christening-date",
+    "christening-place",
+    "marriage-date",
+    "marriage-place",
+    "death-date",
+    "death-place",
+    "burial-date",
+    "burial-place",
+    "spouse"
+];
+
+const PERSON_SELECTS = [
+    {
+        select: "#husband-choice",
+        prefix: "husband",
+        parents: [
+            { select: "#husband-father-choice", name: "#husband-father-name", status: "#husband-father-status" },
+            { select: "#husband-mother-choice", name: "#husband-mother-name", status: "#husband-mother-status" }
+        ]
+    },
+    {
+        select: "#wife-choice",
+        prefix: "wife",
+        parents: [
+            { select: "#wife-father-choice", name: "#wife-father-name", status: "#wife-father-status" },
+            { select: "#wife-mother-choice", name: "#wife-mother-name", status: "#wife-mother-status" }
+        ]
+    },
+    {
+        select: "#child1-choice",
+        prefix: "child1",
+        parents: []
+    },
+    {
+        select: "#child2-choice",
+        prefix: "child2",
+        parents: []
+    }
+];
+
+export function initFamilyGroup() {
+    const printButton = document.querySelector("#print-record");
+
+    if (!printButton) {
+        return;
+    }
+
+    // There is a single family group record per tree, so the printed header always shows record 1 on page 1 of 1?
+    const recordNumber = document.querySelector("#record-number");
+    const pageNumber = document.querySelector("#page-number");
+    const totalPages = document.querySelector("#total-pages");
+
+    if (recordNumber) {
+        recordNumber.textContent = "1";
+    }
+
+    if (pageNumber) {
+        pageNumber.textContent = "1";
+    }
+
+    if (totalPages) {
+        totalPages.textContent = "1";
+    }
+
+    const people = loadPeople().slice().sort(sortPeople);
+
+    function getPerson(id) {
+        return people.find(function (person) {
+            return person.id === id;
+        });
+    }
+
+    const dropdowns = [
+        "#husband-choice",
+        "#wife-choice",
+        "#child1-choice",
+        "#child2-choice",
+        "#husband-father-choice",
+        "#husband-mother-choice",
+        "#wife-father-choice",
+        "#wife-mother-choice"
+    ];
+
+    dropdowns.forEach(function (selector) {
+        populateDropdown(document.querySelector(selector));
     });
 
-    if (country) {
-        return country.name;
-    }
+    PERSON_SELECTS.forEach(function (config) {
+        const select = document.querySelector(config.select);
 
-    return "Unknown";
-}
-
-function toTitleCase(text) {
-    let titleCase = "";
-    let words = text.toLowerCase().split(" ");
-
-    for (let i = 0; i < words.length; i++) {
-        let firstLetter = words[i].charAt(0).toUpperCase();
-        let remainingLetters = words[i].slice(1);
-
-        titleCase += firstLetter + remainingLetters + " ";
-    }
-
-    return titleCase.trim();
-}
-
-const savedPeople = localStorage.getItem("people");
-let people = [];
-
-if (savedPeople !== null) {
-    people = JSON.parse(savedPeople);
-}
-console.log(people);
-
-people.sort(function(a, b) {
-    if (a.lastName.toLowerCase() < b.lastName.toLowerCase()) {
-        return -1;
-    } else if (a.lastName.toLowerCase() > b.lastName.toLowerCase()) {
-        return 1;
-    }
-
-    if (a.firstName.toLowerCase() < b.firstName.toLowerCase()) {
-        return -1;
-    } else if (a.firstName.toLowerCase() > b.firstName.toLowerCase()) {
-        return 1;
-    }
-    
-    return 0;
-});
-
-function populateDropdown(dropdown) {
-    people.forEach(function(person) {
-        const option = document.createElement("option");
-        option.value = person.id;
-        option.textContent = `${person.lastName}, ${person.firstName}`
-        dropdown.appendChild(option);
-    });
-}
-
-const husbandChoice = document.querySelector("#husband-choice");
-populateDropdown(husbandChoice);
-
-const wifeChoice = document.querySelector("#wife-choice");
-populateDropdown(wifeChoice);
-
-const child1Choice = document.querySelector("#child1-choice");
-populateDropdown(child1Choice);
-
-const child2Choice = document.querySelector("#child2-choice");
-populateDropdown(child2Choice);
-
-const husbandFatherChoice = document.querySelector("#husband-father-choice");
-populateDropdown(husbandFatherChoice);
-
-const husbandMotherChoice = document.querySelector("#husband-mother-choice");
-populateDropdown(husbandMotherChoice);
-
-const wifeFatherChoice = document.querySelector("#wife-father-choice");
-populateDropdown(wifeFatherChoice);
-
-const wifeMotherChoice = document.querySelector("#wife-mother-choice");
-populateDropdown(wifeMotherChoice);
-
-husbandFatherChoice.addEventListener("change", function() {
-    const selectedId = husbandFatherChoice.value;
-
-    const selectedPerson = people.find(function(person) {
-        return person.id === selectedId;
-    });
-
-    if (selectedPerson) {
-        document.querySelector("#husband-father-name").textContent =
-            `${selectedPerson.firstName} ${selectedPerson.lastName}`;
-
-        document.querySelector("#husband-father-status").textContent =
-            selectedPerson.status;
-    } else {
-        document.querySelector("#husband-father-name").textContent = "";
-        document.querySelector("#husband-father-status").textContent = "";
-    }
-});
-
-husbandMotherChoice.addEventListener("change", function() {
-    const selectedId = husbandMotherChoice.value;
-
-    const selectedPerson = people.find(function(person) {
-        return person.id === selectedId;
-    });
-
-    if (selectedPerson) {
-        document.querySelector("#husband-mother-name").textContent =
-            `${selectedPerson.firstName} ${selectedPerson.lastName}`;
-
-        document.querySelector("#husband-mother-status").textContent =
-            selectedPerson.status;
-    } else {
-        document.querySelector("#husband-mother-name").textContent = "";
-        document.querySelector("#husband-mother-status").textContent = "";
-    }
-});
-
-husbandChoice.addEventListener("change", function() {
-    const selectedId = husbandChoice.value;
-
-    const selectedPerson = people.find(function(person) {
-        return person.id === selectedId;
-    });
-
-    const husbandName = document.querySelector("#husband-name");
-
-    if (selectedPerson) {
-        husbandName.textContent =
-            `${selectedPerson.firstName} ${selectedPerson.lastName}`;
-
-        let birthDate = "Unknown";
-
-        if (selectedPerson.birthMonth && selectedPerson.birthDay && selectedPerson.birthYear) {
-            const date = new Date(
-                selectedPerson.birthYear,
-                selectedPerson.birthMonth - 1,
-                selectedPerson.birthDay
-            );
-
-            birthDate = date.toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            });
+        if (!select) {
+            return;
         }
 
-        document.querySelector("#husband-birth-date").textContent = birthDate;
-        
-        document.querySelector("#husband-birth-country").textContent =
-            selectedPerson.birthCity + ", " +
-            selectedPerson.birthState + ", " +
-            getCountryName(selectedPerson.birthCountry);
-        
-        let christeningDate = "Unknown";
+        select.addEventListener("change", function () {
+            const selectedPerson = getPerson(select.value);
 
-        if (selectedPerson.christeningDate) {
-            const date = new Date(selectedPerson.christeningDate + "T00:00:00");
+            fillPersonRecord(config.prefix, selectedPerson);
 
-            christeningDate = date.toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            });
-        }
-
-        document.querySelector("#husband-christening-date").textContent =
-            christeningDate;
-        
-        document.querySelector("#husband-christening-place").textContent =
-            selectedPerson.christeningCity + ", " +
-            selectedPerson.christeningState + ", " +
-            getCountryName(selectedPerson.christeningCountry);
-        
-        let marriageDate = "Unknown";
-        
-        if (selectedPerson.marriageDate) {
-            const date = new Date(selectedPerson.marriageDate + "T00:00:00");
-
-            marriageDate = date.toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            });
-        }
-
-        document.querySelector("#husband-marriage-date").textContent =
-            marriageDate;
-
-        document.querySelector("#husband-marriage-place").textContent =
-            selectedPerson.marriageCity + ", " +
-            selectedPerson.marriageState + ", " +
-            getCountryName(selectedPerson.marriageCountry);
-
-        let deathDate = "Unknown";
-
-        if (selectedPerson.deathDate) {
-            const date = new Date(selectedPerson.deathDate + "T00:00:00");
-
-            deathDate = date.toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            });
-        }
-
-        document.querySelector("#husband-death-date").textContent =
-            deathDate;
-
-        let burialDate = "Unknown";
-
-        document.querySelector("#husband-death-place").textContent =
-            selectedPerson.deathCity + ", " +
-            selectedPerson.deathState + ", " +
-            getCountryName(selectedPerson.deathCountry);
-
-        if (selectedPerson.burialDate) {
-            const date = new Date(selectedPerson.burialDate + "T00:00:00");
-
-            burialDate = date.toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            });
-        }
-
-        document.querySelector("#husband-burial-date").textContent =
-            burialDate;
-
-        document.querySelector("#husband-burial-place").textContent =
-            selectedPerson.burialCity + ", " +
-            selectedPerson.burialState + ", " +
-            getCountryName(selectedPerson.burialCountry);
-
-    } else {
-        husbandName.textContent = "";
-        document.querySelector("#husband-birth-date").textContent = "";
-        document.querySelector("#husband-birth-country").textContent = "";
-        document.querySelector("#husband-christening-date").textContent = "";
-        document.querySelector("#husband-christening-place").textContent = "";
-        document.querySelector("#husband-marriage-date").textContent = "";
-        document.querySelector("#husband-marriage-place").textContent = "";
-        document.querySelector("#husband-death-date").textContent = "";
-        document.querySelector("#husband-death-place").textContent = "";
-        document.querySelector("#husband-burial-date").textContent = "";
-        document.querySelector("#husband-burial-place").textContent = "";
-        document.querySelector("#husband-father-name").textContent = "";
-        document.querySelector("#husband-father-status").textContent = "";
-        document.querySelector("#husband-mother-name").textContent = "";
-        document.querySelector("#husband-mother-status").textContent = "";
-        husbandFatherChoice.value = "";
-        husbandMotherChoice.value = "";
-    }
-});
-
-wifeFatherChoice.addEventListener("change", function() {
-    const selectedId = wifeFatherChoice.value;
-
-    const selectedPerson = people.find(function(person) {
-        return person.id === selectedId;
-    });
-
-    if (selectedPerson) {
-        document.querySelector("#wife-father-name").textContent =
-            `${selectedPerson.firstName} ${selectedPerson.lastName}`;
-
-        document.querySelector("#wife-father-status").textContent =
-            selectedPerson.status;
-    } else {
-        document.querySelector("#wife-father-name").textContent = "";
-        document.querySelector("#wife-father-status").textContent = "";
-    }
-});
-
-wifeMotherChoice.addEventListener("change", function() {
-    const selectedId = wifeMotherChoice.value;
-
-    const selectedPerson = people.find(function(person) {
-        return person.id === selectedId;
-    });
-
-    if (selectedPerson) {
-        document.querySelector("#wife-mother-name").textContent =
-            `${selectedPerson.firstName} ${selectedPerson.lastName}`;
-
-        document.querySelector("#wife-mother-status").textContent =
-            selectedPerson.status;
-    } else {
-        document.querySelector("#wife-mother-name").textContent = "";
-        document.querySelector("#wife-mother-status").textContent = "";
-    }
-});
-
-wifeChoice.addEventListener("change", function() {
-    const selectedId = wifeChoice.value;
-
-    const selectedPerson = people.find(function(person) {
-        return person.id === selectedId;
-    });
-
-    const wifeName = document.querySelector("#wife-name");
-
-    if (selectedPerson) {
-        wifeName.textContent =
-            `${selectedPerson.firstName} ${selectedPerson.lastName}`;
-
-        let birthDate = "Unknown";
-
-        if (selectedPerson.birthMonth && selectedPerson.birthDay && selectedPerson.birthYear) {
-            const date = new Date(
-                selectedPerson.birthYear,
-                selectedPerson.birthMonth - 1,
-                selectedPerson.birthDay
-            );
-
-            birthDate = date.toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            });
-        }
-
-        document.querySelector("#wife-birth-date").textContent = birthDate;
-        document.querySelector("#wife-birth-country").textContent =
-            selectedPerson.birthCity + ", " +
-            selectedPerson.birthState + ", " +
-            getCountryName(selectedPerson.birthCountry);
-
-        let christeningDate = "Unknown";
-
-        if (selectedPerson.christeningDate) {
-            const date = new Date(selectedPerson.christeningDate + "T00:00:00");
-
-            christeningDate = date.toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            });
-        }
-
-        document.querySelector("#wife-christening-date").textContent =
-            christeningDate;
-
-        document.querySelector("#wife-christening-place").textContent =
-            selectedPerson.christeningCity + ", " +
-            selectedPerson.christeningState + ", " +
-            getCountryName(selectedPerson.christeningCountry);
-
-        let deathDate = "Unknown";
-
-        if (selectedPerson.deathDate) {
-            const date = new Date(selectedPerson.deathDate + "T00:00:00");
-
-            deathDate = date.toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            });
-        }
-        
-        document.querySelector("#wife-death-date").textContent =
-            deathDate;
-
-        document.querySelector("#wife-death-place").textContent =
-            selectedPerson.deathCity + ", " +
-            selectedPerson.deathState + ", " +
-            getCountryName(selectedPerson.deathCountry);
-
-        let burialDate = "Unknown";
-
-        if (selectedPerson.burialDate) {
-            const date = new Date(selectedPerson.burialDate + "T00:00:00");
-
-            burialDate = date.toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            });
-        } 
-
-        document.querySelector("#wife-burial-date").textContent =
-            burialDate;
-        document.querySelector("#wife-burial-place").textContent =
-            selectedPerson.burialCity + ", " +
-            selectedPerson.burialState + ", " +
-            getCountryName(selectedPerson.burialCountry);
-
-    } else {
-        wifeName.textContent = "";
-        document.querySelector("#wife-birth-date").textContent = "";
-        document.querySelector("#wife-birth-country").textContent = "";
-        document.querySelector("#wife-christening-date").textContent = "";
-        document.querySelector("#wife-christening-place").textContent = "";
-        document.querySelector("#wife-death-date").textContent = "";
-        document.querySelector("#wife-death-place").textContent = "";
-        document.querySelector("#wife-burial-date").textContent = "";
-        document.querySelector("#wife-burial-place").textContent = "";
-        document.querySelector("#wife-father-name").textContent = "";
-        document.querySelector("#wife-father-status").textContent = "";
-        document.querySelector("#wife-mother-name").textContent = "";
-        document.querySelector("#wife-mother-status").textContent = "";
-        wifeFatherChoice.value = "";
-        wifeMotherChoice.value = "";
-    }
-});
-
-child1Choice.addEventListener("change", function() {
-    const selectedId = child1Choice.value;
-
-    const selectedPerson = people.find(function(person) {
-        return person.id === selectedId;
-    });
-
-    const child1Name = document.querySelector("#child1-name");
-
-    const child1Gender = document.querySelector("#child1-gender");
-    if (selectedPerson) {
-        child1Name.textContent =
-            `${selectedPerson.firstName} ${selectedPerson.lastName}`;
-
-        if (selectedPerson.gender === "male") {
-            child1Gender.innerHTML = "☑ Male<br>☐ Female";
-        } else if (selectedPerson.gender === "female") {
-            child1Gender.innerHTML = "☐ Male<br>☑ Female";
-        } else {
-            child1Gender.innerHTML = "☐ Male<br>☐ Female";
-        }
-
-        let birthDate = "Unknown";
-
-        if (selectedPerson.birthMonth && selectedPerson.birthDay && selectedPerson.birthYear) {
-            const date = new Date(
-                selectedPerson.birthYear,
-                selectedPerson.birthMonth - 1,
-                selectedPerson.birthDay
-            );
-
-            birthDate = date.toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            });
-        }
-
-        document.querySelector("#child1-birth-date").textContent = birthDate;
-        document.querySelector("#child1-birth-country").textContent =
-            selectedPerson.birthCity + ", " +
-            selectedPerson.birthState + ", " +
-            getCountryName(selectedPerson.birthCountry);
-        
-        let christeningDate = "Unknown";
-
-        if (selectedPerson.christeningDate) {
-            const date = new Date(selectedPerson.christeningDate + "T00:00:00");
-
-            christeningDate = date.toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            });
-        }
-
-        document.querySelector("#child1-christening-date").textContent =
-            christeningDate;
-        
-        document.querySelector("#child1-christening-place").textContent =
-            selectedPerson.christeningCity + ", " +
-            selectedPerson.christeningState + ", " +
-            getCountryName(selectedPerson.christeningCountry);
-
-        let marriageDate = "Unknown";
-
-        if (selectedPerson.marriageDate) {
-            const date = new Date(selectedPerson.marriageDate + "T00:00:00");
-
-            marriageDate = date.toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            });
-        }
-
-        document.querySelector("#child1-marriage-date").textContent =
-            marriageDate;
-
-        document.querySelector("#child1-marriage-place").textContent =
-            selectedPerson.marriageCity + ", " +
-            selectedPerson.marriageState + ", " +
-            getCountryName(selectedPerson.marriageCountry);
-
-        if (selectedPerson.spouseIds && selectedPerson.spouseIds.length > 0) {
-            const spouse = people.find(function(person) {
-                return person.id === selectedPerson.spouseIds[0];
-            });
-
-            if (spouse) {
-                document.querySelector("#child1-spouse").textContent =
-                    `${spouse.firstName} ${spouse.lastName}`;
-            } else {
-                document.querySelector("#child1-spouse").textContent = "";
+            if (!selectedPerson) {
+                config.parents.forEach(clearParentChoice);
             }
-        } else {
-            document.querySelector("#child1-spouse").textContent = "";
-        }
-
-
-        let deathDate = "Unknown";
-
-        if (selectedPerson.deathDate) {
-            const date = new Date(selectedPerson.deathDate + "T00:00:00");
-
-            deathDate = date.toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            });
-        }
-
-        document.querySelector("#child1-death-date").textContent =
-            deathDate;
-
-        document.querySelector("#child1-death-place").textContent =
-            selectedPerson.deathCity + ", " +
-            selectedPerson.deathState + ", " +
-            getCountryName(selectedPerson.deathCountry);
-
-
-    } else {
-        child1Name.textContent = "";
-        document.querySelector("#child1-birth-date").textContent = "";
-        document.querySelector("#child1-birth-country").textContent = "";
-        child1Gender.innerHTML = "☐ Male<br>☐ Female";
-        document.querySelector("#child1-christening-date").textContent = "";
-        document.querySelector("#child1-christening-place").textContent = "";
-        document.querySelector("#child1-marriage-date").textContent = "";
-        document.querySelector("#child1-marriage-place").textContent = "";
-        document.querySelector("#child1-death-date").textContent = "";
-        document.querySelector("#child1-death-place").textContent = "";
-        document.querySelector("#child1-spouse").textContent = "";
-    }
-});
-
-child2Choice.addEventListener("change", function() {
-    const selectedId = child2Choice.value;
-
-    const selectedPerson = people.find(function(person) {
-        return person.id === selectedId;
+        });
     });
 
-    const child2Name = document.querySelector("#child2-name");
-    
-    const child2Gender = document.querySelector("#child2-gender");
-    
-    if (selectedPerson) {
-        child2Name.textContent =
-            `${selectedPerson.firstName} ${selectedPerson.lastName}`;
-        if (selectedPerson.gender === "male") {
-            child2Gender.innerHTML = "☑ Male<br>☐ Female";
-        } else if (selectedPerson.gender === "female") {
-            child2Gender.innerHTML = "☐ Male<br>☑ Female";
-        } else {
-            child2Gender.innerHTML = "☐ Male<br>☐ Female";
-        }
+    PERSON_SELECTS.forEach(function (config) {
+        config.parents.forEach(function (parent) {
+            const select = document.querySelector(parent.select);
 
-        let birthDate = "Unknown";
-
-        if (selectedPerson.birthMonth && selectedPerson.birthDay && selectedPerson.birthYear) {
-            const date = new Date(
-                selectedPerson.birthYear,
-                selectedPerson.birthMonth - 1,
-                selectedPerson.birthDay
-            );
-
-            birthDate = date.toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            });
-        }
-
-        document.querySelector("#child2-birth-date").textContent = birthDate;
-        document.querySelector("#child2-birth-country").textContent =
-            selectedPerson.birthCity + ", " +
-            selectedPerson.birthState + ", " +
-            getCountryName(selectedPerson.birthCountry);
-        
-        let christeningDate = "Unknown";
-
-        if (selectedPerson.christeningDate) {
-            const date = new Date(selectedPerson.christeningDate + "T00:00:00");
-
-            christeningDate = date.toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            });
-        }
-
-        document.querySelector("#child2-christening-date").textContent =
-            christeningDate;
-        
-        document.querySelector("#child2-christening-place").textContent =
-            selectedPerson.christeningCity + ", " +
-            selectedPerson.christeningState + ", " +
-            getCountryName(selectedPerson.christeningCountry);
-
-        let marriageDate = "Unknown";
-
-        if (selectedPerson.marriageDate) {
-            const date = new Date(selectedPerson.marriageDate + "T00:00:00");
-
-            marriageDate = date.toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            });
-        }
-
-        document.querySelector("#child2-marriage-date").textContent =
-            marriageDate;
-
-        document.querySelector("#child2-marriage-place").textContent =
-            selectedPerson.marriageCity + ", " +
-            selectedPerson.marriageState + ", " +
-            getCountryName(selectedPerson.marriageCountry);
-
-        if (selectedPerson.spouseIds && selectedPerson.spouseIds.length > 0) {
-            const spouse = people.find(function(person) {
-                return person.id === selectedPerson.spouseIds[0];
-            });
-
-            if (spouse) {
-                document.querySelector("#child2-spouse").textContent =
-                    `${spouse.firstName} ${spouse.lastName}`;
-            } else {
-                document.querySelector("#child2-spouse").textContent = "";
+            if (!select) {
+                return;
             }
-        } else {
-            document.querySelector("#child2-spouse").textContent = "";
-        }
 
-
-        let deathDate = "Unknown";
-
-        if (selectedPerson.deathDate) {
-            const date = new Date(selectedPerson.deathDate + "T00:00:00");
-
-            deathDate = date.toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
+            select.addEventListener("change", function () {
+                fillParent(parent, getPerson(select.value));
             });
+        });
+    });
+
+    printButton.addEventListener("click", function () {
+        window.print();
+    });
+
+    function populateDropdown(select) {
+        if (!select) {
+            return;
         }
 
-        document.querySelector("#child2-death-date").textContent =
-            deathDate;
-
-        document.querySelector("#child2-death-place").textContent =
-            selectedPerson.deathCity + ", " +
-            selectedPerson.deathState + ", " +
-            getCountryName(selectedPerson.deathCountry);
-
-
-    } else {
-        child2Name.textContent = "";
-        document.querySelector("#child2-birth-date").textContent = "";
-        document.querySelector("#child2-birth-country").textContent = "";
-        child2Gender.innerHTML = "☐ Male<br>☐ Female";
-        document.querySelector("#child2-christening-date").textContent = "";
-        document.querySelector("#child2-christening-place").textContent = "";
-        document.querySelector("#child2-marriage-date").textContent = "";
-        document.querySelector("#child2-marriage-place").textContent = "";
-        document.querySelector("#child2-death-date").textContent = "";
-        document.querySelector("#child2-death-place").textContent = "";
-        document.querySelector("#child2-spouse").textContent = "";
+        people.forEach(function (person) {
+            const option = document.createElement("option");
+            option.value = person.id;
+            option.textContent = `${person.lastName}, ${person.firstName}`;
+            select.appendChild(option);
+        });
     }
-});
+}
 
-loadCountries();
+function clearParentChoice(parent) {
+    const select = document.querySelector(parent.select);
 
-const printButton = document.querySelector("#print-record");
+    if (select) {
+        select.value = "";
+    }
 
-printButton.addEventListener("click", function() {
-    window.print();
-});
+    fillParent(parent, null);
+}
+
+function fillParent(parent, person) {
+    setText(parent.name, person ? fullName(person) : "");
+    setText(parent.status, person ? person.status || "" : "");
+}
+
+function fillPersonRecord(prefix, person) {
+    if (!person) {
+        PERSON_FIELDS.forEach(function (field) {
+            setText(`${prefix}-${field}`, "");
+        });
+
+        setGender(prefix, "");
+
+        return;
+    }
+
+    setText(`${prefix}-name`, fullName(person));
+    setText(`${prefix}-birth-date`, formatBirthDate(person));
+    setText(`${prefix}-birth-country`, formatPlace(person.birthCity, person.birthState, person.birthCountry));
+    setText(`${prefix}-christening-date`, formatDate(person.christeningDate));
+    setText(`${prefix}-christening-place`, formatPlace(person.christeningCity, person.christeningState, person.christeningCountry));
+    setText(`${prefix}-marriage-date`, formatDate(person.marriageDate));
+    setText(`${prefix}-marriage-place`, formatPlace(person.marriageCity, person.marriageState, person.marriageCountry));
+    setText(`${prefix}-death-date`, formatDate(person.deathDate));
+    setText(`${prefix}-death-place`, formatPlace(person.deathCity, person.deathState, person.deathCountry));
+    setText(`${prefix}-burial-date`, formatDate(person.burialDate));
+    setText(`${prefix}-burial-place`, formatPlace(person.burialCity, person.burialState, person.burialCountry));
+    setText(`${prefix}-spouse`, getSpouseName(person));
+
+    setGender(prefix, person.gender);
+}
+
+function setGender(prefix, gender) {
+    const genderCell = document.querySelector(`#${prefix}-gender`);
+
+    if (!genderCell) {
+        return;
+    }
+
+    const male = gender === "male" ? "☑" : "☐";
+    const female = gender === "female" ? "☑" : "☐";
+
+    genderCell.innerHTML = `${male} Male<br>${female} Female`;
+}
+
+function getSpouseName(person) {
+    if (!person.spouseIds || person.spouseIds.length === 0) {
+        return "";
+    }
+
+    const people = loadPeople();
+    const spouse = people.find(function (candidate) {
+        return candidate.id === person.spouseIds[0];
+    });
+
+    return spouse ? fullName(spouse) : "";
+}
+
+// Accepts either a bare id ("husband-name") or a selector ("#husband-name").
+function setText(target, value) {
+    const selector = target.startsWith("#") ? target : `#${target}`;
+    const element = document.querySelector(selector);
+
+    if (element) {
+        element.textContent = value;
+    }
+}

@@ -1,52 +1,67 @@
-<!--https://ada23018.github.io/team-project-wdd231/ -->
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Heritage Explorer</title>
+    <title>Person Details: Heritage Explorer</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="styles/person-form.css">
-    <script src="js/person-details.js" defer></script>
-    <script src="main.js" defer></script>
+    <script type="module" src="js/main.js"></script>
 </head>
+
 <body>
-    <header>
-        <img src="images/tree.png" alt="tree logo">
-        <h1>Heritage Explorer</h1>
-        <nav>
-            <ul class="main-nav">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="people.html">People</a></li>
-                <li><a href="pedigree.html">Pedigree</a></li>
-                <li><a href="family-group.html">Record</a></li>
-                <li><a href="heritage.html">Heritage</a></li>
-            </ul>
-        </nav>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <img src="images/tree.png" alt="Heritage Explorer tree logo">
+                <h1>Heritage Explorer</h1>
+            </div>
+
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+                <span class="nav-toggle-icon icon-open" aria-hidden="true">☰</span>
+                <span class="nav-toggle-icon icon-close" aria-hidden="true">✕</span>
+                <span class="nav-toggle-label">Menu</span>
+            </button>
+
+            <nav class="site-nav" aria-label="Main">
+                <ul class="main-nav" id="main-nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="people.html">People</a></li>
+                    <li><a href="pedigree.html">Pedigree</a></li>
+                    <li><a href="family-group.html">Record</a></li>
+                    <li><a href="heritage.html">Heritage</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
-    <main id="main-content" role="main">
-        <section id="person-details">
-            <h2>Person Details</h2>
+
+    <main id="main-content">
+        <section class="card" id="person-details" aria-labelledby="person-details-heading">
+            <h2 class="card-title" id="person-details-heading">Person Details</h2>
             <div id="person-information"></div>
+        </section>
+
+        <section class="card" aria-labelledby="edit-person-heading">
+            <h2 class="card-title" id="edit-person-heading">Edit Person</h2>
+
             <form id="person-details-form">
-                
-                <h2>Edit Person</h2>
-                
                 <fieldset>
                     <legend>Personal Information</legend>
 
                     <label for="firstName">First Name</label>
-                    <input type="text" id="firstName" name="firstName">
+                    <input type="text" id="firstName" name="firstName" autocomplete="given-name">
 
                     <label for="lastName">Last Name</label>
-                    <input type="text" id="lastName" name="lastName">
+                    <input type="text" id="lastName" name="lastName" autocomplete="family-name">
 
-                    <label for="gender">Gender:</label>
+                    <label for="gender">Gender</label>
                     <select id="gender" name="gender">
                         <option value="male">Male</option>
                         <option value="female">Female</option>
                         <option value="unknown">Unknown</option>
-                    </select> 
+                    </select>
 
                     <label for="status">Status</label>
                     <select id="status" name="status">
@@ -54,7 +69,6 @@
                         <option value="deceased">Deceased</option>
                         <option value="unknown">Unknown</option>
                     </select>
-
                 </fieldset>
 
                 <fieldset>
@@ -73,7 +87,6 @@
                     <select id="birthCountry" name="birthCountry">
                         <option value="">Select a Country</option>
                     </select>
-
                 </fieldset>
 
                 <fieldset>
@@ -118,6 +131,20 @@
                 </fieldset>
 
                 <fieldset>
+                    <legend>Parent Information</legend>
+
+                    <label for="father">Father</label>
+                    <select id="father" name="father">
+                        <option value="">Select a Father</option>
+                    </select>
+
+                    <label for="mother">Mother</label>
+                    <select id="mother" name="mother">
+                        <option value="">Select a Mother</option>
+                    </select>
+                </fieldset>
+
+                <fieldset>
                     <legend>Death Information</legend>
 
                     <label for="deathDate">Death Date</label>
@@ -152,46 +179,24 @@
                         <option value="">Select a Country</option>
                     </select>
                 </fieldset>
-                <button type="submit" id="submit-person">Submit Person</button>
 
-                <div
-                    id="submit-message"
-                    class="submit-message"
-                    role="dialog"
-                    aria-labelledby="modal-title"
-                    aria-modal="true"
-                    aria-hidden="true"
-                >
-                <section id="modal-content">
-                    <button type="button" class="close-button" aria-label="Close modal">&times;</button>
-                    <h2 id="modal-title">Success!</h2>
-                    <p id="modal-description">Person submitted successfully!</p>
-                </section>
+                <button type="submit" id="submit-person" class="btn-primary">Save Person</button>
+
+                <div id="submit-message" class="submit-message" role="dialog" aria-labelledby="modal-title"
+                    aria-modal="true" aria-hidden="true">
+                    <section id="modal-content">
+                        <button type="button" class="close-button" aria-label="Close modal">&times;</button>
+                        <h2 id="modal-title">Success!</h2>
+                        <p id="modal-description">Person submitted successfully!</p>
+                    </section>
                 </div>
             </form>
         </section>
     </main>
 
+    <footer class="site-footer">
+        <p>2026 Heritage Explorer</p>
+    </footer>
 </body>
+
 </html>
-
-<!-- Works Cited & Sources -->
-
-<!--
-
-ChatGPT (OpenAI). Used as an AI tutor and guide
-to understand JavaScript concepts, troubleshoot
-errors, and develop the person details and editing
-functionality. Ideas, design, and code was developed and tested by
-the students.
-
-MDN Web Docs. URLSearchParams.
-https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams
-
-W3Schools. JavaScript Window Location.
-https://www.w3schools.com/js/js_window_location.asp
-
-W3Schools. JavaScript Template Strings.
-https://www.w3schools.com/js/js_string_templates.asp
-
--->

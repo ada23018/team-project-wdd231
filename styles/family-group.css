@@ -1,90 +1,139 @@
+/* Family Group Record print stylesheet. */
 
-/* Standard US Letter paper */
 @page {
     size: letter portrait;
-    margin: 0.4in;
+    margin: 0.45in;
 }
 
-/* General page setup */
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    font-size: 10pt;
-    color: #222;
-}
-/* Section headings */
-h3, h4 {
-    margin: 4px 0;
-}
-
-/* Tables */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-}
-
-th, td {
-    border: 1px solid #999;
-    padding: 4px;
-    text-align: left;
-    vertical-align: top;
-    overflow-wrap: break-word;
-}
-
-.narrow-column {
-    width: 4%;
-}
-.empty-row {
-    height: 70px;
-}
-
-/* Print settings */
 @media print {
+
+    html,
     body {
-        font-size: 9pt;
-    }
-    .record-heading {
-        display: flex;
-        flex-direction: row;
-        justify-content: flex-start;
-        align-items: center;
-        gap: 15px;
-        width: 100%;
+        background: #ffffff !important;
+        color: #000000 !important;
     }
 
-    #record-info {
-        display: flex;
-        flex-direction: row;
-        justify-content: flex-start;
-        align-items: center;
-        gap: 15px;
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 9pt;
+        line-height: 1.35;
+    }
+
+    .site-header,
+    .site-footer,
+    .skip-link,
+    #print-record {
+        display: none !important;
+    }
+
+    main {
+        display: block;
+        max-width: none;
         margin: 0;
         padding: 0;
     }
 
-    #record-info p {
+    .card,
+    .card.record-card {
+        padding: 0;
+        background: #ffffff !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .record-toolbar {
+        display: block;
+        margin: 0 0 6px;
+    }
+
+    .record-heading {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: flex-end;
+        gap: 12px;
+    }
+
+    .record-heading .card-title {
         margin: 0;
+        font-size: 13pt;
+        line-height: 1.1;
         white-space: nowrap;
     }
 
-    .record-heading h2 {
+    #record-info {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 14px;
         margin: 0;
+    }
+
+    #record-info p {
+        margin: 0;
+        font-size: 8pt;
         white-space: nowrap;
     }
-    header,
-    #print-record {
-        display: none;
+
+    .table-scroll {
+        overflow: visible !important;
     }
-    select,
-    label[for] {
-        display: none;
+
+    .record-card table {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        border-collapse: collapse;
+        table-layout: fixed;
+        break-inside: avoid;
     }
+
+    .record-card th,
+    .record-card td {
+        padding: 3px 4px;
+        color: #000000 !important;
+        background: #ffffff !important;
+        border: 1px solid #000000 !important;
+        font-size: 8pt;
+        text-align: left;
+        vertical-align: top;
+        overflow-wrap: break-word;
+    }
+
+    .record-card thead th,
+    .record-card thead td {
+        color: #000000 !important;
+        background: #ffffff !important;
+        font-weight: 700;
+    }
+
+    /* Dropdowns are replaced by the plain text name */
+    .record-card select,
+    .record-card label[for] {
+        display: none !important;
+    }
+
+    .record-card .name {
+        margin: 0;
+        font-weight: 700;
+    }
+
+    .husband-section,
+    .wife-section,
+    .children-section {
+        margin-bottom: 10px;
+    }
+
+    .children-section:last-child {
+        margin-bottom: 0;
+    }
+
     .empty-row {
-    height: 20px;
+        height: 18px;
+    }
+
+    * {
+        box-shadow: none !important;
+        text-shadow: none !important;
+        border-radius: 0 !important;
     }
 }

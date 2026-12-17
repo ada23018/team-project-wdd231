@@ -1,43 +1,60 @@
-<!--https://ada23018.github.io/team-project-wdd231/ -->
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Heritage Explorer</title>
+    <title>Heritage: Heritage Explorer</title>
     <link rel="stylesheet" href="styles.css">
-    <script src="main.js" defer></script>
+    <script type="module" src="js/main.js"></script>
 </head>
 
 <body>
-    <header>
-        <img src="images/tree.png" alt="tree logo">
-        <h1>Heritage Explorer</h1>
-        <nav>
-            <ul class="main-nav">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="people.html">People</a></li>
-                <li><a href="pedigree.html">Pedigree</a></li>
-                <li><a href="family-group.html">Record</a></li>
-                <li><a href="heritage.html">Heritage</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main id="main-content">
-        <section>
-            <h2>Countries of Origin</h2>
-            <div id="countryContainer" class="country-grid">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <img src="images/tree.png" alt="Heritage Explorer tree logo">
+                <h1>Heritage Explorer</h1>
             </div>
+
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+                <span class="nav-toggle-icon icon-open" aria-hidden="true">☰</span>
+                <span class="nav-toggle-icon icon-close" aria-hidden="true">✕</span>
+                <span class="nav-toggle-label">Menu</span>
+            </button>
+
+            <nav class="site-nav" aria-label="Main">
+                <ul class="main-nav" id="main-nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="people.html">People</a></li>
+                    <li><a href="pedigree.html">Pedigree</a></li>
+                    <li><a href="family-group.html">Record</a></li>
+                    <li><a href="heritage.html" aria-current="page">Heritage</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="card" aria-labelledby="countries-heading">
+            <h2 class="card-title" id="countries-heading">Countries of Origin</h2>
+            <p id="heritage-summary" class="meta-text"></p>
+            <div id="countryContainer" class="country-grid"></div>
         </section>
-        <dialog id="countryModal">
+
+        <dialog id="countryModal" aria-labelledby="modalCountryName">
+            <button id="closeModal" class="dialog-close" type="button" aria-label="Close">✕</button>
             <h3 id="modalCountryName"></h3>
             <p id="modalCountryInfo"></p>
-            <button id="closeModal">
-                Close
-            </button>
+            <ul id="modalPeopleList" class="modal-list"></ul>
         </dialog>
     </main>
+
+    <footer class="site-footer">
+        <p>2026 Heritage Explorer</p>
+    </footer>
 </body>
 
 </html>
